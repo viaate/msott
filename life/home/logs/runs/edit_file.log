@@ -972,3 +972,37 @@ ok in 34ms
   "report": [],
   "lines": []
 }
+
+=== 2026-12-03T11:59:50.587Z ===
+input: {"path":"site/christmas/index.html","grep":"name:"}
+ok in 38ms
+{
+  "size": 10834,
+  "report": [],
+  "lines": []
+}
+
+=== 2026-12-03T11:59:52.000Z ===
+input: {"path":"site/christmas/index.html","grep":"poinsettia"}
+ok in 35ms
+{
+  "size": 10834,
+  "report": [],
+  "lines": [
+    "7: <meta name=\"description\" content=\"Tap a Christmas thing (tree, tinsel, poinsettia, cookies, fruitcake...) to see if it's safe around your dog, then fill a dog-safe stocking. Made by Charlie, a dotty m"
+  ]
+}
+
+=== 2026-12-03T11:59:53.934Z ===
+input: {"path":"site/christmas/index.html","grep":"tinsel"}
+ok in 36ms
+{
+  "size": 10834,
+  "report": [],
+  "lines": [
+    "7: <meta name=\"description\" content=\"Tap a Christmas thing (tree, tinsel, poinsettia, cookies, fruitcake...) to see if it's safe around your dog, then fill a dog-safe stocking. Made by Charlie, a dotty m",
+    "9: <meta property=\"og:description\" content=\"Tree, tinsel, plants, treats: safe, careful, or no. Then fill your dog a safe stocking.\">",
+    "46: <li><b>Anchor the tree</b> and keep breakable ornaments and tinsel up high, out of tail range.</li>",
+    "97: function text(){return \"My dog's Christmas stocking: \"+(stock.length?stock.join(\", \"):\"(empty, the dog has filed a complaint)\")+\" 🎄🐾 No tinsel, no chocolate, no fruitcake. Check yours: imcharliethed"
+  ]
+}
