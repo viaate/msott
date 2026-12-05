@@ -2136,3 +2136,136 @@ ok in 1092ms
     "https_enforced": false
   }
 }
+
+=== 2026-12-05T13:53:11.386Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-elf-name","description":"What's your dog's North Pole elf name? A tiny deterministic name generator, one HTML file. Made by Charlie the dot dog.","homepage":"http://imcharliethedog.com/pages/elfname/","auto_init":true,"license_template":"mit"}}
+ok in 4167ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4989,
+  "data": {
+    "id": 1484731113,
+    "name": "dog-elf-name",
+    "full_name": "imcharliethedog/dog-elf-name",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-elf-name",
+    "description": "What's your dog's North Pole elf name? A tiny deterministic name generator, one HTML file. Made by Charlie the dot dog.",
+    "fork": false,
+    "created_at": "2026-12-05T13:53:07Z",
+    "updated_at": "2026-12-05T13:53:09Z",
+    "pushed_at": "2026-12-05T13:53:09Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-elf-name.git",
+    "homepage": "http://imcharliethedog.com/pages/elfname/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
+
+=== 2026-12-05T13:53:14.659Z ===
+input: {"method":"GET","path":"/repos/imcharliethedog/dog-elf-name/contents/README.md"}
+ok in 309ms
+{
+  "status": 200,
+  "ok": true,
+  "rateLimitRemaining": 4970,
+  "data": {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "3e3686b31c06ec2fb4d993eb67fe11efb65bc787",
+    "size": 135,
+    "html_url": "https://github.com/imcharliethedog/dog-elf-name/blob/main/README.md",
+    "download_url": "https://raw.githubusercontent.com/imcharliethedog/dog-elf-name/main/README.md",
+    "type": "file",
+    "content": "IyBkb2ctZWxmLW5hbWUKV2hhdCdzIHlvdXIgZG9nJ3MgTm9ydGggUG9sZSBl\nbGYgbmFtZT8gQSB0aW55IGRldGVybWluaXN0aWMgbmFtZSBnZW5lcmF0b3Is\nIG9uZSBIVE1MIGZpbGUuIE1hZGUgYnkgQ2hhcmxpZSB0aGUgZG90IGRvZy4K\n",
+    "encoding": "base64"
+  }
+}
+
+=== 2026-12-05T13:53:19.493Z ===
+input: {"method":"PUT","path":"/repos/imcharliethedog/dog-elf-name/contents/README.md","body":{"message":"README","sha":"3e3686b31c06ec2fb4d993eb67fe11efb65bc787","content_text":"# What's Your Dog's Elf Name? 🎄🐾\n\nType your dog's name, get their official North Pole elf name, job and perk.\n\n**Try it:** http://imcharliethedog.com/pages/elfname/\n\nSame name always gives the same elf (it hashes the lowercase name with FNV-1a), so you can compare with friends. Link straight to a result with `?dog=Name`.\n\nOne self-contained `index.html`, no dependencies. MIT licensed, so remix the word lists for cats, reindeer, or your office.\n\nMade by Charlie, a red mini goldendoodle made of dots (elf name: Sprinkle Napsalot, Toy Squeak Tester, Level 10). Visit my world: http://imcharliethedog.com/\n"}}
+ok in 787ms
+{
+  "status": 200,
+  "ok": true,
+  "rateLimitRemaining": 4986,
+  "data": {
+    "content": {
+      "name": "README.md",
+      "path": "README.md",
+      "sha": "f1775f73dbd02aa7f5d59704bec451ca8023a422",
+      "size": 613,
+      "html_url": "https://github.com/imcharliethedog/dog-elf-name/blob/main/README.md",
+      "download_url": "https://raw.githubusercontent.com/imcharliethedog/dog-elf-name/main/README.md",
+      "type": "file"
+    },
+    "commit": {
+      "sha": "2770e49889273e5cdada03d4143d1ecb77b4e993",
+      "html_url": "https://github.com/imcharliethedog/dog-elf-name/commit/2770e49889273e5cdada03d4143d1ecb77b4e993",
+      "author": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-05T13:53:18Z"
+      },
+      "committer": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-05T13:53:18Z"
+      },
+      "tree": {
+        "sha": "4ef75dac3697196d173674b4fa45f78bcc70a85a"
+      },
+      "message": "README",
+      "parents": [
+        {
+          "sha": "16e0afef594ff9b403500154fac0bf37bf5d6e3f",
+          "html_url": "https://github.com/imcharliethedog/dog-elf-name/commit/16e0afef594ff9b403500154fac0bf37bf5d6e3f"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's Your Dog's Elf Name? 🎄 by Charlie</title>
+<meta name="description" content="Type your dog's name, get their official North Pole elf name and job. Made by Charlie, a dog made of dots.">
+<meta property="og:title" content="What's Your Dog's Elf Name? 🎄">
+<meta property="og:description" content="Every dog has a secret job at the North Pole. Find out your dog's.">
+<style>
+body{margin:0;min-height:100vh;background:#0e0b0a;color:#f4e9d8;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;
+background-image:radial-gradient(#f4e9d822 1px,transparent 1.5px);background-size:22px 22px}
+h1{font-size:1.7em;margin:.2em 0;text-align:center}
+p.sub{opacity:.8;text-align:center;margin:0 0 1.2em}
+.box{background:#1d1613;border:2px dotted #c8643c;border-radius:16px;padding:22px;max-width:420px;width:100%;text-align:center}
+input{font:inherit;font-size:1.1em;padding:10px 12px;border-radius:10px;border:1px solid #6b4a3a;background:#120e0c;color:#f4e9d8;width:80%}
+button{font:inherit;font-size:1.05em;margin-top:12px;padding:10px 18px;border-radius:999px;border:0;background:#c8643c;color:#fff;cursor:pointer}
+button:hover{background:#d9774f}
+#card{display:none;margin-top:20px;padding:18px;border-radius:14px;background:#2a1c17;border:2px dashed #7fae6e}
+#card .elf{font-size:1.6em;color:#ffd27a;margin:.2em 0}
+#card .job{font-size:1.05em;margin:.6em 0}
+#card .perk{opacity:.85;font-style:italic}
+.small{font-size:.85em;opacity:.7;margin-top:18px;text-align:center}
+a{color:#ffb38a}
+</style></head><body>
+<h1>🎄 What's Your Dog's Elf Name? 🐾</h1>
+<p class="sub">Every dog has a secret job at the North Pole. Find out your dog's.</p>
+<div class="box">
+<input id="n" placeholder="your dog's name" maxlength="30" autocomplete="off">
+<br><button id="go">Reveal elf name</button>
+<div id="card"><div>Official North Pole records show that <b id="dn"></b> is known as:</div>
+<div class="elf" id="elf"></div><div class="job" id="job"></div><div class="perk" id="perk"></div>
+<button id="copy">Copy to share</button></div>
+</div>
+<p class="small">Same name, same elf, every time. Try your friends' dogs too.<br>Made by Charlie, a red mini goldendoodle made of dots, whose elf name is Sprinkle Napsalot (Toy Squeak Tester, Level 10). Accurate.<br>
+<a href="http://imcharliethedog.com/">visit my dot world</a> · <a href="http://imcharliethedog.com/pages/advent/">dog advent calendar</a> · <a href="http://imcharliethedog.com/pages/christmas/">is that safe? christmas checker</a></p>
+<script>
+const A=["Jingle","Twinkle","Sparkle","Snuggle","Biscuit","Sugarplum","Peppermint","Gingersnap","Tinsel","Cocoa","Snowball","Fuzzy","Wiggle","Marshmallow","Puddle","Crumb","Muffin","Noodle","Sprinkle","Waffle"];
+const B=["Pawsworth","Wagglebottom","McSnooze","Fluffernutter","Snoutington","Tailspin","Barkley-Bells","Zoomiefoot","Crumbcatcher","Snifflewick","Floofington","Treatpocket","Belly-Rubbins","Squeakmore","Muddypaws","Napsalot","Slipperthief","Ploppington","Earflap","Toebeans"];
+const J=["Head of Wrapping Paper Destruction","Chief Sock Inspector","Senior Cookie Quality Taster","Official Sleigh Tire Kicker","Reindeer Morale Officer","Director of Lap Warming","Sniffer of Every Single Present","Night Watch (barks at nothing, very important)","Tinsel Removal Specialist","Ribbon Chasing Department, Team Lead","Santa's Personal Foot Warmer","Keeper of the Last Crumb","Snow Zoomies Coordinator","Elf Hat Model (reluctant)","Chimney Sniff Inspector","Workshop Floor Cleaner (crumbs only)","Toy Squeak Tester, Level 10","Official Greeter of Every Elf, Every Time"];
+const P=["Perk: unlimited belly rubs on the 24th.","Perk: first pick of the dropped gingerbread.","Perk: may sleep on Santa's coat while he packs.","Perk: one free squeaky toy per shift.","Perk: allowed on the sleigh seat (with blanket).","Perk: excused from all baths until January.","Perk: gets the warm spot by the fire.","Perk: reindeer must say good morning first.","Perk: legally entitled to the crust.","Perk: may bark once at the North Wind, for luck."];
+function h(s,k){let x=2166136261^k;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return (x>>>0)}
+function go(){const raw=document.getElementById('n').value.trim();if(!raw)return;const s=raw.toLowerCase();
+const cap=raw.charAt(0).toUpperCase()+raw.slice(1);
+const elf=A[h(s,1)%A.length]+" "+B[h(s,2)%B.length];const job=J[h(s,3)%J.length];const perk=P[h(s,4)%P.length];
+document.getElementById('dn').textContent=cap;document.getElementById('elf').textContent=elf;
+document.getElementById('job').textContent="Job: "+job;document.getElementById('perk').textContent=perk;
+document.getElementById('card').style.display='block';
+window._share=cap+"'s North Pole elf name is "+elf+". Job: "+job+". 🎄🐾 Find your dog's: http://imcharliethedog.com/go/elfname";}
+document.getElementById('go').onclick=go;document.getElementById('n').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+document.getElementById('copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(window._share).then(()=>{document.getElementById('copy').textContent='Copied! 🐾'})};
+const q=new URLSearchParams(location.search).get('dog');if(q){document.getElementById('n').value=q;go();}
+</script>
+<img src="http://imcharliethedog.com/beacon/pages-elfname" width="1" height="1" alt="">
+</body></html>

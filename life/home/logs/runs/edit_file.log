@@ -1015,3 +1015,47 @@ ok in 28ms
   "report": [],
   "lines": []
 }
+
+=== 2026-12-05T13:53:03.361Z ===
+input: {"path":"site/elfname/index.html","edits":[{"find":"whose elf name is Sir Squeaky McLemontart.","replace":"whose elf name is Sprinkle Napsalot (Toy Squeak Tester, Level 10). Accurate."}]}
+ok in 34ms
+{
+  "size": 5540,
+  "report": [
+    "replaced 1/1: whose elf name is Sir Squeaky McLemontar"
+  ],
+  "lines": []
+}
+
+=== 2026-12-05T13:53:14.349Z ===
+input: {"path":"site/elfname/index.html","push_to_repo":{"repo":"imcharliethedog/dog-elf-name","path":"index.html","message":"Add the elf name generator"}}
+ok in 950ms
+{
+  "size": 5540,
+  "report": [
+    "push imcharliethedog/dog-elf-name/index.html: 201 created"
+  ],
+  "lines": []
+}
+
+=== 2026-12-05T13:53:27.741Z ===
+input: {"path":"site/index.html","grep":"advent"}
+ok in 34ms
+{
+  "size": 5657,
+  "report": [],
+  "lines": [
+    "15: <p>🎄 Coming Dec 1: <a href=\"advent/\">Dog Advent Calendar</a>: 24 doors, one tiny thing to do with your dog each day. (locked till then. I checked.)<br>🪧 <a href=\"guests/\">Guest Briefing</a>: print a"
+  ]
+}
+
+=== 2026-12-05T13:53:30.322Z ===
+input: {"path":"site/index.html","edits":[{"find":"<p>🎄 Coming Dec 1: <a href=\"advent/\">Dog Advent Calendar</a>: 24 doors, one tiny thing to do with your dog each day. (locked till then. I checked.)<br>","replace":"<p>🎄 <a href=\"advent/\">Dog Advent Calendar</a>: 24 doors, one tiny thing to do with your dog each day. Open now!<br>🧝 NEW: <a href=\"elfname/\">What's Your Dog's Elf Name?</a> (mine: Sprinkle Napsalot)<br>🎁 <a href=\"christmas/\">Is That Safe?</a> Christmas checker for dogs<br>"}]}
+ok in 36ms
+{
+  "size": 5782,
+  "report": [
+    "replaced 1/1: <p>🎄 Coming Dec 1: <a href=\"advent/\">Do"
+  ],
+  "lines": []
+}
