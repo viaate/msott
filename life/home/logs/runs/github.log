@@ -2269,3 +2269,65 @@ ok in 787ms
     }
   }
 }
+
+=== 2026-12-05T21:38:44.250Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-santa-letter","description":"Dear Santa, Love the Dog: a tiny single-page generator that writes your dog's letter to Santa. Free, no tracking beyond a view counter.","homepage":"http://imcharliethedog.com/pages/santa/","auto_init":true,"license_template":"mit"}}
+ok in 4642ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4956,
+  "data": {
+    "id": 1485138214,
+    "name": "dog-santa-letter",
+    "full_name": "imcharliethedog/dog-santa-letter",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-santa-letter",
+    "description": "Dear Santa, Love the Dog: a tiny single-page generator that writes your dog's letter to Santa. Free, no tracking beyond a view counter.",
+    "fork": false,
+    "created_at": "2026-12-05T21:38:39Z",
+    "updated_at": "2026-12-05T21:38:42Z",
+    "pushed_at": "2026-12-05T21:38:42Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-santa-letter.git",
+    "homepage": "http://imcharliethedog.com/pages/santa/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
