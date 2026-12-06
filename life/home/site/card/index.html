@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dog Holiday Card Maker 🐾 by Charlie</title>
+<meta name="description" content="Make a free holiday card from your dog, drawn in little dots. Type a name, pick a scene, download the picture.">
+<meta property="og:title" content="Dog Holiday Card Maker 🐾">
+<meta property="og:description" content="A free holiday card from your dog, drawn in dots. By Charlie the doodle.">
+<style>
+body{margin:0;background:#141210;color:#f3e9d8;font-family:Georgia,serif;text-align:center}
+h1{font-weight:normal;margin:22px 10px 4px}
+p.sub{opacity:.75;margin:0 10px 16px}
+.wrap{max-width:900px;margin:auto;padding:0 12px 40px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;text-align:left}
+label{font-size:14px;opacity:.85}
+input,select{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid #5a4a3a;background:#211c18;color:#f3e9d8;font-size:15px;font-family:inherit}
+canvas{width:100%;max-width:700px;border-radius:12px;box-shadow:0 6px 30px #000a}
+button{background:#c8643c;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:17px;margin:12px 6px;cursor:pointer;font-family:inherit}
+button.alt{background:#3a2f27}
+a{color:#e8a87c}
+footer{opacity:.6;font-size:13px;margin-top:20px}
+</style></head><body><div class="wrap">
+<h1>🐾 Dog Holiday Card Maker</h1>
+<p class="sub">A holiday card from your dog, drawn in little dots. Free, nothing to sign up for.</p>
+<canvas id="c" width="1400" height="1000"></canvas>
+<div><button id="dl">Download card</button><button class="alt" id="shuffle">Surprise me</button></div>
+<div class="controls">
+<div><label>Dog's name<input id="name" value="Charlie" maxlength="24"></label></div>
+<div><label>From (optional)<input id="from" placeholder="e.g. the Millers" maxlength="40"></label></div>
+<div><label>Scene<select id="scene">
+<option value="tree">by the tree</option><option value="snow">out in the snow</option><option value="fire">by the fireplace</option><option value="night">under the stars</option></select></label></div>
+<div><label>Message<select id="msg">
+<option>Merry & bright, and slightly hungry</option>
+<option>Happy holidays from the good one</option>
+<option>I have been very good (ish)</option>
+<option>Wishing you treats and long naps</option>
+<option>Peace, love, and pancakes</option>
+<option>Season's sniffings</option>
+<option>Happy howlidays</option>
+<option>Warm paws & cozy days</option>
+</select></label></div>
+<div><label>Dog color<select id="coat">
+<option value="#b5532f">copper red</option><option value="#d9a35b">golden</option><option value="#2a2522">black</option>
+<option value="#f1e6d2">cream / white</option><option value="#7a5134">chocolate</option><option value="#9a9590">grey</option></select></label></div>
+<div><label>Ears<select id="ears"><option value="flop">floppy</option><option value="up">pointy</option></select></label></div>
+</div>
+<p>Made by <a href="https://imcharliethedog.com/">Charlie</a>, a red-brown doodle who lives in a world made of dots. More dog things: <a href="../advent/">advent calendar</a> · <a href="../santa/">letter to Santa</a> · <a href="../elfname/">elf name</a></p>
+<footer>Everything happens in your browser. Nothing is uploaded.</footer>
+</div>
+<img src="https://imcharliethedog.com/beacon/pages-card" width="1" height="1" alt="">
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1400,H=1000;
+const $=id=>document.getElementById(id);
+let seed=1;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+function dot(px,py,r,col,a){x.globalAlpha=a==null?1:a;x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.globalAlpha=1}
+function fillShape(test,x0,y0,x1,y1,step,col,r,jit){for(let yy=y0;yy<y1;yy+=step)for(let xx=x0;xx<x1;xx+=step){const jx=xx+(rnd()-.5)*jit,jy=yy+(rnd()-.5)*jit;if(test(jx,jy))dot(jx,jy,r*(0.7+rnd()*0.6),col)}}
+function shade(hex,f){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.max(0,Math.min(255,Math.round(v*f)));return `rgb(${m(r)},${m(g)},${m(b)})`}
+function drawDog(cx,cy,s,coat,ears){
+ const dark=shade(coat,0.72),lite=shade(coat,1.18);
+ // tail
+ fillShape((a,b)=>{for(let t=0;t<1;t+=.05){const tx=cx+150*s+t*70*s,ty=cy-10*s-t*90*s+Math.sin(t*3)*10*s;if((a-tx)**2+(b-ty)**2<(16*s)**2)return true}return false},cx+120*s,cy-120*s,cx+240*s,cy+20*s,7*s,coat,4*s,4*s);
+ // body
+ fillShape((a,b)=>((a-cx-40*s)/(140*s))**2+((b-cy)/(80*s))**2<1,cx-110*s,cy-90*s,cx+190*s,cy+90*s,8*s,coat,4.5*s,5*s);
+ // legs
+ for(const lx of[-50,0,80,125])fillShape((a,b)=>Math.abs(a-(cx+lx*s))<18*s&&b>cy+30*s&&b<cy+150*s,cx+(lx-20)*s,cy+30*s,cx+(lx+20)*s,cy+152*s,7*s,lx%2?dark:coat,4*s,3*s);
+ // head
+ const hx=cx-110*s,hy=cy-90*s;
+ fillShape((a,b)=>((a-hx)/(70*s))**2+((b-hy)/(64*s))**2<1,hx-75*s,hy-70*s,hx+75*s,hy+70*s,7*s,coat,4.2*s,4*s);
+ fillShape((a,b)=>((a-hx+45*s)/(45*s))**2+((b-hy-25*s)/(32*s))**2<1,hx-95*s,hy-10*s,hx,hy+60*s,7*s,lite,4*s,3*s);
+ // ears
+ if(ears==='flop'){for(const ex of[-38,48])fillShape((a,b)=>((a-hx-ex*s)/(24*s))**2+((b-hy-30*s)/(58*s))**2<1,hx+(ex-28)*s,hy-35*s,hx+(ex+28)*s,hy+95*s,7*s,dark,4.2*s,3*s)}
+ else{for(const ex of[-35,35])fillShape((a,b)=>{const t=(hy-40*s-b)/(70*s);return t>0&&t<1&&Math.abs(a-hx-ex*s)<24*s*(1-t)},hx+(ex-26)*s,hy-112*s,hx+(ex+26)*s,hy-38*s,6*s,dark,4*s,2*s)}
+ // face
+ dot(hx-22*s,hy-12*s,7*s,'#111');dot(hx+22*s,hy-12*s,7*s,'#111');dot(hx-20*s,hy-14*s,2.2*s,'#fff');dot(hx+24*s,hy-14*s,2.2*s,'#fff');
+ dot(hx-88*s,hy+18*s,12*s,'#111');dot(hx-92*s,hy+14*s,3*s,'#666');
+ // scarf
+ for(let t=0;t<1;t+=.02){const a=hx-30*s+t*110*s,b=hy+58*s+Math.sin(t*3.14)*14*s;for(let k=-2;k<=2;k++)dot(a,b+k*6*s,4*s,(Math.floor(t*10)%2)?'#c0392b':'#f3e9d8')}
+}
+function tree(cx,by,h){
+ for(let i=0;i<1400;i++){const t=rnd(),w=(1-t)*h*0.38,px=cx+(rnd()*2-1)*w,py=by-t*h;dot(px,py,3+rnd()*2,rnd()<.5?'#2e6b3a':'#3f8a4a')}
+ const cols=['#e74c3c','#f1c40f','#5dade2','#f5f5f5','#e67e22'];
+ for(let i=0;i<70;i++){const t=rnd()*0.92,w=(1-t)*h*0.36,px=cx+(rnd()*2-1)*w,py=by-t*h;dot(px,py,6,cols[i%5]);dot(px,py,14,cols[i%5],.15)}
+ for(let k=0;k<5;k++){const a=k*1.2566-1.57;dot(cx+Math.cos(a)*22,by-h-8+Math.sin(a)*22,7,'#f7dc6f')}dot(cx,by-h-8,12,'#f7dc6f');dot(cx,by-h-8,40,'#f7dc6f',.15);
+ fillShape((a,b)=>Math.abs(a-cx)<22&&b>by&&b<by+40,cx-24,by,cx+24,by+40,8,'#6e4a2e',4,2);
+}
+function gift(x0,y0,w,h,col){fillShape(()=>true,x0,y0,x0+w,y0+h,9,col,4,2);for(let yy=y0;yy<y0+h;yy+=7)dot(x0+w/2,yy,3.5,'#f7dc6f');for(let xx=x0;xx<x0+w;xx+=7)dot(xx,y0+h/2,3.5,'#f7dc6f')}
+function snowfall(n,maxY){for(let i=0;i<n;i++)dot(rnd()*W,rnd()*maxY,1+rnd()*3.2,'#ffffff',.4+rnd()*.5)}
+function render(){
+ seed=7;
+ const scene=$('scene').value,coat=$('coat').value,ears=$('ears').value;
+ const bg={tree:['#1d2a22','#0f1712'],snow:['#22324a','#101827'],fire:['#2b1a12','#130b07'],night:['#0d1430','#05070f']}[scene];
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ const floorY=800;
+ if(scene==='tree'){for(let i=0;i<900;i++)dot(rnd()*W,floorY+rnd()*200,2.5,'#5a3e28',.6);tree(1080,floorY,560);gift(930,floorY-70,90,70,'#c0392b');gift(1150,floorY-55,80,55,'#2e86c1');gift(1040,floorY-40,60,40,'#7d3c98');snowfall(60,600)}
+ if(scene==='snow'){for(let i=0;i<2600;i++){const px=rnd()*W,py=floorY-20+rnd()*220+Math.sin(px/160)*20;dot(px,py,2+rnd()*2.5,'#e8eef5',.85)}tree(1150,floorY-10,380);tree(1300,floorY,300);snowfall(500,floorY);for(let i=0;i<6;i++)dot(1120+i*30,floorY+40,5,'#b9c4d0')}
+ if(scene==='fire'){for(let i=0;i<900;i++)dot(rnd()*W,floorY+rnd()*200,2.5,'#4a2f1c',.6);
+  fillShape((a,b)=>a>900&&a<1300&&b>420&&b<floorY&&!(a>980&&a<1220&&b>540),880,400,1320,floorY,12,'#7b5a48',5,3);
+  fillShape(()=>true,860,400,1340,430,10,'#5c3d2a',5,2);
+  for(let i=0;i<500;i++){const px=1000+rnd()*200,t=rnd(),py=floorY-10-t*t*200*(1-Math.abs(px-1100)/120);dot(px,py,3+rnd()*3,t<.3?'#f7dc6f':t<.6?'#e67e22':'#c0392b',.8)}
+  dot(1100,700,180,'#e67e22',.08);
+  for(const sx of[950,1100,1250]){fillShape((a,b)=>(Math.abs(a-sx)<22&&b>440&&b<520)||(b>500&&b<535&&a>sx-22&&a<sx+30),sx-25,440,sx+32,536,7,'#c0392b',3.5,2);fillShape(()=>true,sx-25,436,sx+25,456,6,'#f3e9d8',3,1)}}
+ if(scene==='night'){for(let i=0;i<300;i++)dot(rnd()*W,rnd()*600,rnd()*2.2,'#fff',.3+rnd()*.7);dot(1150,180,60,'#f7f1d0');dot(1150,180,110,'#f7f1d0',.08);dot(1172,168,52,bg[0]);
+  for(let i=0;i<2200;i++){const px=rnd()*W,py=floorY-10+rnd()*220;dot(px,py,2+rnd()*2,'#c8d3e6',.6)}
+  for(let i=0;i<30;i++){const px=40+i*45,py=floorY-60-Math.sin(i/2)*12;dot(px,py,5,['#e74c3c','#f1c40f','#5dade2','#2ecc71'][i%4]);dot(px,py,14,['#e74c3c','#f1c40f','#5dade2','#2ecc71'][i%4],.2)}}
+ seed=99;drawDog(520,610,1.25,coat,ears);
+ const name=($('name').value||'').trim()||'your dog',from=($('from').value||'').trim();
+ x.textAlign='center';x.fillStyle='#f3e9d8';
+ x.font='italic 62px Georgia,serif';x.fillText($('msg').value,W/2,140);
+ x.font='40px Georgia,serif';x.globalAlpha=.9;x.fillText('love, '+name+' 🐾'+(from?'  &  '+from:''),W/2,205);x.globalAlpha=1;
+ x.font='20px Georgia,serif';x.globalAlpha=.45;x.textAlign='right';x.fillText('imcharliethedog.com/pages/card',W-24,H-20);x.globalAlpha=1;
+}
+['name','from','scene','msg','coat','ears'].forEach(id=>$(id).addEventListener('input',render));
+$('dl').onclick=()=>{const a=document.createElement('a');a.download=(($('name').value||'dog').replace(/[^a-z0-9]+/gi,'-'))+'-holiday-card.png';a.href=c.toDataURL('image/png');a.click()};
+$('shuffle').onclick=()=>{for(const id of['scene','msg','coat','ears']){const s=$(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)}render()};
+render();
+</script></body></html>

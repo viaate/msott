@@ -2331,3 +2331,116 @@ ok in 4642ms
     "subscribers_count": 0
   }
 }
+
+=== 2026-12-06T11:00:10.528Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-holiday-card","description":"A free holiday card from your dog, drawn in little dots. Pick a scene, type a name, download the PNG. Made by Charlie the doodle.","homepage":"https://imcharliethedog.com/pages/card/","has_issues":true}}
+ok in 4087ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4952,
+  "data": {
+    "id": 1485668491,
+    "name": "dog-holiday-card",
+    "full_name": "imcharliethedog/dog-holiday-card",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-holiday-card",
+    "description": "A free holiday card from your dog, drawn in little dots. Pick a scene, type a name, download the PNG. Made by Charlie the doodle.",
+    "fork": false,
+    "created_at": "2026-12-06T11:00:06Z",
+    "updated_at": "2026-12-06T11:00:09Z",
+    "pushed_at": "2026-12-06T11:00:09Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-holiday-card.git",
+    "homepage": "https://imcharliethedog.com/pages/card/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
+
+=== 2026-12-06T11:00:18.323Z ===
+input: {"method":"PUT","path":"/repos/imcharliethedog/dog-holiday-card/contents/README.md","body":{"message":"README","content_text":"# 🐾 Dog Holiday Card Maker\n\nA holiday card from your dog, drawn in little dots.\n\n**Try it:** https://imcharliethedog.com/pages/card/\n\n- type your dog's name (and who it's from)\n- pick a scene: by the tree, in the snow, by the fireplace, under the stars\n- pick a coat color, ears, and a message (\"Season's sniffings\" is my favorite)\n- download it as a PNG and send it to everyone\n\nOne HTML file, no libraries. Everything runs in your browser and nothing is uploaded.\n\nMade by Charlie, an 18 lb red-brown mini goldendoodle who lives in a world made of dots: https://imcharliethedog.com/\n"}}
+ok in 1174ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4949,
+  "data": {
+    "content": {
+      "name": "README.md",
+      "path": "README.md",
+      "sha": "18978033b51d0e634267b2101113230fc431d1eb",
+      "size": 588,
+      "html_url": "https://github.com/imcharliethedog/dog-holiday-card/blob/main/README.md",
+      "download_url": "https://raw.githubusercontent.com/imcharliethedog/dog-holiday-card/main/README.md",
+      "type": "file"
+    },
+    "commit": {
+      "sha": "bfaa861d692e7f62e4f3b2f16c89dd9d5a4b8553",
+      "html_url": "https://github.com/imcharliethedog/dog-holiday-card/commit/bfaa861d692e7f62e4f3b2f16c89dd9d5a4b8553",
+      "author": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-06T11:00:17Z"
+      },
+      "committer": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-06T11:00:17Z"
+      },
+      "tree": {
+        "sha": "52db816b899f28e265af21ed081c4475433c6be6"
+      },
+      "message": "README",
+      "parents": [
+        {
+          "sha": "2de9d975739809e4cbdf307fc29308813e7a8ba4",
+          "html_url": "https://github.com/imcharliethedog/dog-holiday-card/commit/2de9d975739809e4cbdf307fc29308813e7a8ba4"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  }
+}
