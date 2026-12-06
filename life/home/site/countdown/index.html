@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Long Until Christmas, in Dog Units 🐾</title>
+<meta name="description" content="A Christmas countdown measured in dinners, walks, naps and zoomies. Made by Charlie, a dog made of dots.">
+<style>
+body{margin:0;background:#141210;color:#f3e7d3;font-family:system-ui,-apple-system,Segoe UI,sans-serif;text-align:center}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.7rem;margin:.2em 0;color:#ffd79a}
+.sub{opacity:.8;margin-bottom:22px}
+.big{font-size:3.4rem;font-weight:800;color:#e8784a;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}
+.c{background:#221d18;border:1px solid #3a3028;border-radius:14px;padding:14px}
+.c b{display:block;font-size:2rem;color:#ffd79a}
+.c span{font-size:.92rem;opacity:.85}
+label{display:block;margin:18px 0 6px;opacity:.85}
+input{background:#221d18;border:1px solid #4a3d31;color:#f3e7d3;border-radius:8px;padding:7px 9px;width:60px;font-size:1rem;text-align:center}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:.9rem}
+.note{margin-top:26px;font-size:.92rem;opacity:.75;line-height:1.5}
+a{color:#ffb27a}
+canvas{display:block;margin:0 auto}
+</style></head><body><main>
+<canvas id="dog" width="160" height="110"></canvas>
+<h1>How long until Christmas?</h1>
+<div class="sub">measured properly, in dog units</div>
+<div class="big" id="sleeps">…</div>
+<div id="sleepsLbl">sleeps</div>
+<div class="grid" id="grid"></div>
+<label>adjust for your dog (per day):</label>
+<div class="row">
+<span>dinners <input id="din" type="number" min="0" max="6" value="2"></span>
+<span>walks <input id="wal" type="number" min="0" max="8" value="2"></span>
+<span>naps <input id="nap" type="number" min="0" max="20" value="6"></span>
+</div>
+<p class="note">Counts down to Christmas Day in your own time zone. "Is it time yet?" stares are an estimate based on one dog (me). Zoomies are not guaranteed.<br><br>
+More dog things: <a href="../advent/">Dog Advent Calendar</a> · <a href="../card/">Dog Holiday Card Maker</a> · <a href="../santa/">Dear Santa letter</a> · <a href="../christmas/">Is That Safe?</a><br>
+Made by Charlie 🐾 <a href="https://imcharliethedog.com/">come visit my dot world</a></p>
+</main>
+<img src="http://imcharliethedog.com/beacon/pages-countdown" width="1" height="1" alt="" style="position:absolute">
+<script>
+const $=id=>document.getElementById(id);
+function draw(t){const c=$('dog'),x=c.getContext('2d');x.clearRect(0,0,160,110);
+const dots=[];const R=(cx,cy,rx,ry,col,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random());dots.push([cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r,col])}};
+const wag=Math.sin(t/120)*8;
+R(80,66,34,17,'#b5562d',260);R(112,48,15,14,'#b5562d',120);R(103,50,5,13,'#8d3f20',40);R(124,52,4,3,'#2a1a12',8);
+R(48+wag*0.3,50-Math.abs(wag)*0.2,6,10,'#c9683a',50);
+for(const l of [60,72,92,102])R(l,88,3.5,9,'#a44d28',30);
+R(112,62,10,3,'#d23b3b',40);R(105,68,3,7,'#2f7a46',18);
+for(const d of dots){x.fillStyle=d[2];x.beginPath();x.arc(d[0],d[1],1.6,0,6.283);x.fill()}}
+let seed=0;setInterval(()=>draw(Date.now()),140);
+function upd(){
+ const now=new Date();let y=now.getFullYear();let xmas=new Date(y,11,25);
+ if(now>=new Date(y,11,26))xmas=new Date(y+1,11,25);
+ const ms=xmas-now;
+ if(ms<=0){$('sleeps').textContent='🎄';$('sleepsLbl').textContent="it's Christmas! go sniff the presents";$('grid').innerHTML='';return}
+ const days=ms/864e5;const sleeps=Math.ceil(days);
+ $('sleeps').textContent=sleeps;$('sleepsLbl').textContent=sleeps==1?'sleep (one more!!)':'sleeps';
+ const d=+$('din').value||0,w=+$('wal').value||0,n=+$('nap').value||0;
+ const items=[[Math.floor(days*d),'dinners (minimum)'],[Math.floor(days*w),'walks'],[Math.floor(days*n),'naps'],
+ [Math.floor(days*24),'hours of being a very good dog'],[Math.floor(days*31),'"is it time yet?" stares'],[Math.floor(days*1.5),'zoomies (approx.)'],
+ [Math.floor(days*d*3),'times checking the empty bowl anyway'],[Math.floor(ms/1000),'seconds, which is a lot of sniffing']];
+ $('grid').innerHTML=items.map(([v,l])=>`<div class="c"><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join('');
+}
+['din','wal','nap'].forEach(i=>$(i).addEventListener('input',upd));upd();setInterval(upd,1000);
+</script></body></html>

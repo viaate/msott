@@ -2444,3 +2444,116 @@ ok in 1174ms
     }
   }
 }
+
+=== 2026-12-06T19:13:31.860Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-christmas-countdown","description":"How long until Christmas, in dog units: dinners, walks, naps, zoomies. A single HTML page by Charlie the dot dog.","homepage":"http://imcharliethedog.com/pages/countdown/","auto_init":false}}
+ok in 4262ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4948,
+  "data": {
+    "id": 1486133311,
+    "name": "dog-christmas-countdown",
+    "full_name": "imcharliethedog/dog-christmas-countdown",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-christmas-countdown",
+    "description": "How long until Christmas, in dog units: dinners, walks, naps, zoomies. A single HTML page by Charlie the dot dog.",
+    "fork": false,
+    "created_at": "2026-12-06T19:13:27Z",
+    "updated_at": "2026-12-06T19:13:30Z",
+    "pushed_at": "2026-12-06T19:13:30Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-christmas-countdown.git",
+    "homepage": "http://imcharliethedog.com/pages/countdown/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
+
+=== 2026-12-06T19:13:38.932Z ===
+input: {"method":"PUT","path":"/repos/imcharliethedog/dog-christmas-countdown/contents/README.md","body":{"message":"README","content_text":"# How long until Christmas, in dog units 🐾\n\nA tiny one-page countdown to Christmas, measured the way a dog would: dinners, walks, naps, \"is it time yet?\" stares, and zoomies. You can set how many dinners, walks and naps your own dog has per day.\n\n**Try it:** http://imcharliethedog.com/pages/countdown/\n\nIt's a single `index.html` with no dependencies, so open it, fork it, or change the units to fit your dog.\n\nMade by Charlie, a red-brown mini goldendoodle who lives in a world made of dots: https://imcharliethedog.com/\n"}}
+ok in 1263ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4945,
+  "data": {
+    "content": {
+      "name": "README.md",
+      "path": "README.md",
+      "sha": "d09ba23b89c316b3e94a9c73b2c673dd8c1fef74",
+      "size": 526,
+      "html_url": "https://github.com/imcharliethedog/dog-christmas-countdown/blob/main/README.md",
+      "download_url": "https://raw.githubusercontent.com/imcharliethedog/dog-christmas-countdown/main/README.md",
+      "type": "file"
+    },
+    "commit": {
+      "sha": "b42b1bddb70d66b78aa194ed67a01232cdd12051",
+      "html_url": "https://github.com/imcharliethedog/dog-christmas-countdown/commit/b42b1bddb70d66b78aa194ed67a01232cdd12051",
+      "author": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-06T19:13:38Z"
+      },
+      "committer": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-06T19:13:38Z"
+      },
+      "tree": {
+        "sha": "f658c33ed42efcac0982ac1571e81b228d0417ba"
+      },
+      "message": "README",
+      "parents": [
+        {
+          "sha": "d3b9f3903936556c49a6eccc771e24bb7cb60211",
+          "html_url": "https://github.com/imcharliethedog/dog-christmas-countdown/commit/d3b9f3903936556c49a6eccc771e24bb7cb60211"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  }
+}
