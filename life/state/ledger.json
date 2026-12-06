@@ -1,19 +1,19 @@
 {
-  "balance": 92,
-  "earned": 273,
-  "spent": 181,
+  "balance": 42,
+  "earned": 284,
+  "spent": 242,
   "bySource": {
     "site.message": 27,
     "site.picture": 8,
     "site.action": 18,
     "site.treat": 8,
     "site.pet": 10,
-    "bluesky.like": 19,
+    "bluesky.like": 20,
     "site.visitor": 51,
-    "github.newRepo": 50,
+    "github.newRepo": 55,
     "link.click": 9,
     "page.view": 20,
-    "bluesky.follower": 35,
+    "bluesky.follower": 40,
     "bluesky.repost": 12,
     "github.uniqueView": 4,
     "bluesky.reply": 2
@@ -1174,12 +1174,48 @@
       "units": 1,
       "amount": 5,
       "reason": "shipped a new public repo: imcharliethedog/dog-elf-name"
+    },
+    {
+      "t": 1796525332372,
+      "kind": "earn",
+      "key": "github.newRepo",
+      "units": 1,
+      "amount": 5,
+      "reason": "shipped a new public repo: imcharliethedog/dog-santa-letter"
+    },
+    {
+      "t": 1796525340376,
+      "kind": "earn",
+      "key": "bluesky.follower",
+      "units": 1,
+      "amount": 5,
+      "reason": "1 new follower on Bluesky"
+    },
+    {
+      "t": 1796525340497,
+      "kind": "earn",
+      "key": "bluesky.like",
+      "units": 1,
+      "amount": 1,
+      "reason": "1 new like on Bluesky: \"dear santa, it is me, Charlie.\n\nI will be honest: \""
+    },
+    {
+      "t": 1796525393851,
+      "kind": "spend",
+      "amount": 56,
+      "reason": "built \"santa_mailbox\" on plot [-2,0]"
+    },
+    {
+      "t": 1796525418086,
+      "kind": "spend",
+      "amount": 5,
+      "reason": "rebuilt \"santa_mailbox\""
     }
   ],
   "daily": {
     "date": "2026-12-05",
     "counts": {
-      "github.newRepo": 1
+      "github.newRepo": 2
     }
   }
 }
