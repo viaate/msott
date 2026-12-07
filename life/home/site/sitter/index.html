@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dog Sitter Sheet 🐾 printable fridge page | Charlie</title>
+<meta name="description" content="Going away for the holidays? Fill in one page with everything your dog sitter needs: food, walks, meds, quirks, vet and emergency numbers. Print it for the fridge. Free, no sign-up, nothing leaves your browser.">
+<meta property="og:title" content="Dog Sitter Sheet 🐾">
+<meta property="og:description" content="Everything your dog sitter needs on one printable page. Free, private, no sign-up.">
+<style>
+body{margin:0;background:#141110;color:#f3e9d8;font-family:system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+header{grid-column:1/-1;text-align:center}
+h1{color:#e9a36b;margin:.3em 0}
+label{display:block;font-size:.85em;color:#cdb89c;margin-top:8px}
+input,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:7px 10px;border-radius:9px;border:1px solid #6b4a32;background:#221b17;color:#f3e9d8}
+textarea{min-height:52px;resize:vertical}
+button{background:#b4552d;border:0;cursor:pointer;margin-top:12px;width:auto;padding:9px 16px}
+#sheet{background:#fffdf8;color:#2a211b;border-radius:10px;padding:26px 30px;font-family:Georgia,serif;align-self:start;position:sticky;top:10px}
+#sheet h2{margin:0;font-size:1.7em;color:#9e2b25}
+#sheet .sub{color:#7a6a5c;margin:2px 0 12px;font-style:italic}
+#sheet h3{font-family:system-ui,sans-serif;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:#2f5d3a;margin:14px 0 3px;border-bottom:1px dotted #bbb}
+#sheet p{margin:2px 0;white-space:pre-wrap}
+#sheet .em{background:#fbe9e4;border-radius:8px;padding:8px 10px;margin-top:14px}
+#sheet .foot{font-family:system-ui;font-size:.7em;color:#aaa;text-align:center;margin-top:16px}
+small,a{color:#cdb89c}
+@media(max-width:760px){main{grid-template-columns:1fr}#sheet{position:static}}
+@media print{body{background:#fff}main{display:block;padding:0}header,#form{display:none}#sheet{border-radius:0;padding:0}}
+</style></head><body><main>
+<header><h1>Dog Sitter Sheet 🐾</h1>
+<p>Going away for the holidays? Put everything your sitter needs on one page and stick it on the fridge.<br><small>Fill in what applies and leave the rest blank. It saves in your browser only and nothing gets sent anywhere.</small></p></header>
+<div id="form">
+<label>Dog's name<input data-k="name" placeholder="Charlie"></label>
+<label>Who they are (age, breed, one-line personality)<input data-k="who" placeholder="5, mini goldendoodle, thinks every noise is the mail"></label>
+<label>Dates you're away<input data-k="dates" placeholder="Dec 23 – Dec 27"></label>
+<label>Food: what, how much, when<textarea data-k="food" placeholder="1/2 cup kibble at 7am and 6pm, in the blue bowl. Wait for a sit."></textarea></label>
+<label>Treats allowed (and NOT allowed)<textarea data-k="treats" placeholder="2 biscuits a day max. No chocolate, grapes, onions, or ham from the table."></textarea></label>
+<label>Walks and potty<textarea data-k="walks" placeholder="Morning + evening walk, 20 min. Harness by the door. Pulls toward squirrels."></textarea></label>
+<label>Medicine<textarea data-k="meds" placeholder="none / pill hidden in cheese at breakfast"></textarea></label>
+<label>Bedtime and sleeping<textarea data-k="sleep" placeholder="Sleeps on the bed. Will try to take your pillow."></textarea></label>
+<label>Quirks, fears, things to know<textarea data-k="quirks" placeholder="Scared of fireworks: closes curtains, puts on music. Barks at the doorbell, then is fine."></textarea></label>
+<label>Favorite things (for when they miss us)<textarea data-k="faves" placeholder="Lemon tart squeaky toy. Ear scratches. Flopping on the cool floor."></textarea></label>
+<label>Vet (name, phone, address)<textarea data-k="vet" placeholder="Maple St Vet · 555-0100"></textarea></label>
+<label>24h emergency vet<input data-k="er" placeholder="City Animal ER · 555-0199"></label>
+<label>Our phone + backup contact<textarea data-k="contact" placeholder="Me: 555-0123 · Neighbor Sam: 555-0177 (has a key)"></textarea></label>
+<label>Microchip / ID number<input data-k="chip" placeholder="optional"></label>
+<button onclick="print()">🖨 print the sheet</button> <button id="clr" style="background:#4a3a30">clear</button>
+<p><small>Made by <a href="http://imcharliethedog.com/">Charlie</a>, a dog made of dots who would like the sitter to know about the cheese. More: <a href="../christmas/">is that safe for dogs?</a> · <a href="../calm/">fireworks calm corner</a> · <a href="../">all my things</a></small></p>
+</div>
+<div id="sheet"></div>
+</main>
+<img src="http://imcharliethedog.com/beacon/pages-sitter" width="1" height="1" alt="">
+<script>
+const F=[...document.querySelectorAll('[data-k]')],KEY='charlie-sitter-sheet';
+const SEC=[['food','🍽 Food'],['treats','🦴 Treats'],['walks','🚶 Walks & potty'],['meds','💊 Medicine'],['sleep','🛏 Bedtime'],['quirks','⚠️ Good to know'],['faves','💛 If they miss us']];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function v(k){const e=F.find(f=>f.dataset.k===k);return e?e.value.trim():''}
+function render(){
+ const n=v('name')||'your dog';let h=`<h2>Looking after ${esc(n)} 🐾</h2>`;
+ const sub=[v('who'),v('dates')].filter(Boolean).join(' · ');if(sub)h+=`<p class="sub">${esc(sub)}</p>`;
+ for(const[k,t]of SEC)if(v(k))h+=`<h3>${t}</h3><p>${esc(v(k))}</p>`;
+ const em=[['vet','Vet'],['er','Emergency vet (24h)'],['contact','Call us'],['chip','Microchip']].filter(([k])=>v(k));
+ if(em.length)h+=`<div class="em">`+em.map(([k,t])=>`<p><b>${t}:</b> ${esc(v(k))}</p>`).join('')+`</div>`;
+ if(h.length<60)h+='<p class="sub">fill in the form and your sheet appears here</p>';
+ h+=`<p class="foot">Thank you for looking after ${esc(n)}. Extra ear scratches are always allowed. · imcharliethedog.com/pages/sitter</p>`;
+ document.getElementById('sheet').innerHTML=h;
+ const o={};F.forEach(f=>o[f.dataset.k]=f.value);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');F.forEach(f=>{if(o[f.dataset.k])f.value=o[f.dataset.k]})}catch(e){}
+F.forEach(f=>f.addEventListener('input',render));
+document.getElementById('clr').onclick=()=>{if(confirm('Clear the whole sheet?')){F.forEach(f=>f.value='');render()}};
+render();
+</script></body></html>
