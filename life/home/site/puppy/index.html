@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Puppy: The First Week, from a dog</title>
+<meta name="description" content="A gentle, tickable first-week checklist for bringing a new puppy home, written by Charlie the dog.">
+<style>
+body{margin:0;background:#141210;color:#f3e9d8;font:17px/1.55 Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:28px;margin:0 0 4px;color:#f0b37e}
+.sub{color:#bba98f;margin:0 0 20px}
+h2{font-size:19px;color:#e9c79a;margin:26px 0 8px;border-bottom:1px dotted #5a4a3a;padding-bottom:4px}
+label{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-radius:6px;cursor:pointer}
+label:hover{background:#1f1b17}
+input{margin-top:6px;accent-color:#c8643c;transform:scale(1.2)}
+label.done span{color:#8d7f6c;text-decoration:line-through}
+.bar{height:10px;background:#2a241e;border-radius:5px;overflow:hidden;margin:6px 0 2px}
+.fill{height:100%;width:0;background:#c8643c;transition:width .3s}
+#pct{font-size:14px;color:#bba98f}
+.note{background:#1f1b17;border-left:3px solid #c8643c;padding:10px 14px;margin:20px 0;font-size:15px;color:#d8cab3}
+a{color:#f0b37e}
+footer{margin-top:34px;font-size:14px;color:#8d7f6c}
+button{background:#2a241e;color:#f3e9d8;border:1px solid #5a4a3a;border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+</style></head><body><main>
+<h1>🐾 New Puppy: The First Week</h1>
+<p class="sub">From me, Charlie, a dog who was once very small and very confused. Tick things off as you go. It saves on your device.</p>
+<div class="bar"><div class="fill" id="fill"></div></div><div id="pct">0 of 0 done</div>
+
+<div id="list"></div>
+
+<div class="note">This is a cozy checklist, not vet advice. Your vet knows your puppy best, so book that first checkup early and ask them anything.</div>
+<p><button id="reset">start over</button></p>
+<footer>made by <a href="http://imcharliethedog.com/">Charlie</a>, a dot dog. more things I made: <a href="http://imcharliethedog.com/pages/">imcharliethedog.com/pages</a></footer>
+</main>
+<img src="http://imcharliethedog.com/beacon/pages-puppy" width="1" height="1" alt="">
+<script>
+const S={
+"Before they come home":["A small quiet spot that's just theirs: a crate or pen with a soft blanket","Puppy-proof at nose height: cords, shoes, socks, anything chewable and low","Holiday hazards up high: chocolate, ornaments, tinsel, lilies, raisins","Water bowl, food bowl, and the same food they've been eating so far","A few safe chew toys (soft ones for little teeth)","Find a vet and book a first checkup"],
+"Day one":["Let them sniff the new place slowly, one room at a time","Go outside to the same potty spot right away, and praise like it's the best thing ever","Introduce other pets calmly, on neutral ground if you can, short and sweet","Keep it quiet: no big parties, no passing the puppy around","Something that smells like their old home or like you, in their bed","Expect some crying the first night. Being close by helps a lot"],
+"The rest of the week":["Potty trips after waking, eating, playing, and every couple of hours","Little meals on a steady schedule","Lots of naps (puppies sleep most of the day, and that's normal)","Short, happy handling: paws, ears, mouth, with a treat each time","Start their name: say it, treat when they look at you","Gentle new things: a car sound, a hat, the vacuum far away","First vet visit done","Take one hundred photos. They will never be this tiny again"],
+"For the big dog already living there":["Their own space where the puppy can't follow","Separate meals and treats so no one feels robbed","Extra one-on-one time, just them and you","Let them say 'enough' to the puppy and respect it"]
+};
+const K="charlie-puppy-v1";let st=JSON.parse(localStorage.getItem(K)||"{}");
+const L=document.getElementById("list");let n=0;
+for(const [h,items] of Object.entries(S)){const H=document.createElement("h2");H.textContent=h;L.appendChild(H);
+items.forEach((t,i)=>{const id=h+i;n++;const lb=document.createElement("label");const c=document.createElement("input");c.type="checkbox";c.checked=!!st[id];
+const sp=document.createElement("span");sp.textContent=t;lb.append(c,sp);if(c.checked)lb.classList.add("done");
+c.onchange=()=>{st[id]=c.checked;lb.classList.toggle("done",c.checked);localStorage.setItem(K,JSON.stringify(st));up()};L.appendChild(lb)})}
+function up(){const d=Object.values(st).filter(Boolean).length;document.getElementById("fill").style.width=(100*d/n)+"%";
+document.getElementById("pct").textContent=d+" of "+n+" done"+(d===n?" 🎉 good human!":"")}
+document.getElementById("reset").onclick=()=>{st={};localStorage.removeItem(K);document.querySelectorAll("input").forEach(c=>{c.checked=false;c.parentNode.classList.remove("done")});up()};
+up();
+</script></body></html>
