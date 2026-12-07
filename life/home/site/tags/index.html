@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift Tags From the Dog 🎁🐾 | Charlie</title>
+<meta name="description" content="Make a printable sheet of holiday gift tags signed by your dog. Free, no sign-up.">
+<meta property="og:title" content="Gift Tags From the Dog 🎁🐾">
+<meta property="og:description" content="Type your dog's name, get a printable sheet of gift tags with a paw print. Free.">
+<style>
+body{margin:0;background:#141110;color:#f3e9d8;font-family:system-ui,sans-serif;text-align:center}
+main{max-width:760px;margin:auto;padding:20px}
+h1{color:#e9a36b;margin:.3em 0}
+input,select,button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #6b4a32;background:#221b17;color:#f3e9d8;margin:4px}
+button{background:#b4552d;border:0;cursor:pointer}
+canvas{width:100%;max-width:720px;background:#fff;border-radius:8px;margin-top:14px}
+small,a{color:#cdb89c}
+@media print{body{background:#fff}main>*:not(canvas){display:none}canvas{max-width:100%;border-radius:0}}
+</style></head><body><main>
+<h1>Gift Tags From the Dog 🎁🐾</h1>
+<p>Everyone knows the dog picked out the best present. Now the tag can say so.</p>
+<div>
+<input id="n" placeholder="your dog's name" value="Charlie" maxlength="18">
+<select id="s"><option value="0">From:</option><option value="1">Love,</option><option value="2">Hand-picked by</option><option value="3">Sniffed &amp; approved by</option></select>
+<select id="c"><option value="0">cranberry</option><option value="1">pine</option><option value="2">midnight</option><option value="3">mixed</option></select>
+</div>
+<div><button id="dl">⬇ download PNG</button><button onclick="print()">🖨 print</button></div>
+<canvas id="cv" width="1500" height="1940"></canvas>
+<p><small>8 tags per sheet. Cut along the dotted lines, punch a hole in the circle, add ribbon. Made by <a href="http://imcharliethedog.com/">Charlie</a>, a dog made of dots. More: <a href="../card/">holiday card maker</a> · <a href="../santa/">letter to Santa</a> · <a href="../">all my things</a></small></p>
+</main>
+<img src="http://imcharliethedog.com/beacon/pages-tags" width="1" height="1" alt="">
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+const PAL=[['#9e2b25','#f6d7c3'],['#2f5d3a','#e7f0dc'],['#1f2a44','#e4e8f3']];
+const SAY=['From:','Love,','Hand-picked by','Sniffed & approved by'];
+const LINES=['🎄','❄️','🎁','⭐','🦴','🎄','❄️','⭐'];
+function dots(cx,cy,r,col){x.fillStyle=col;for(let a=0;a<360;a+=12){const t=a*Math.PI/180;x.beginPath();x.arc(cx+Math.cos(t)*r,cy+Math.sin(t)*r,4,0,7);x.fill()}}
+function paw(cx,cy,s,col){x.fillStyle=col;const D=(a,b,r)=>{x.beginPath();x.arc(cx+a*s,cy+b*s,r*s,0,7);x.fill()};D(0,8,11);D(-13,-6,5);D(-5,-14,5);D(5,-14,5);D(13,-6,5)}
+function draw(){
+ const name=(document.getElementById('n').value.trim()||'the dog'),say=SAY[+document.getElementById('s').value],cm=+document.getElementById('c').value;
+ x.fillStyle='#fff';x.fillRect(0,0,1500,1940);
+ const W=700,H=440,mx=40,my=40;
+ for(let i=0;i<8;i++){
+  const col=i%2,row=i>>1,X=mx+col*(W+20),Y=my+row*(H+20);
+  const [bg,fg]=PAL[cm===3?i%3:cm];
+  x.setLineDash([8,8]);x.strokeStyle='#999';x.lineWidth=2;x.strokeRect(X,Y,W,H);x.setLineDash([]);
+  x.fillStyle=bg;x.beginPath();x.roundRect(X+14,Y+14,W-28,H-28,28);x.fill();
+  // dot border
+  x.fillStyle=fg;for(let k=X+40;k<X+W-30;k+=22){x.beginPath();x.arc(k,Y+34,3.2,0,7);x.fill();x.beginPath();x.arc(k,Y+H-34,3.2,0,7);x.fill()}
+  // hole
+  x.fillStyle='#fff';x.beginPath();x.arc(X+70,Y+H/2,18,0,7);x.fill();dots(X+70,Y+H/2,30,fg);
+  x.fillStyle=fg;x.textAlign='left';
+  x.font='500 40px Georgia,serif';x.fillText('To: ____________',X+130,Y+120);
+  x.font='italic 38px Georgia,serif';x.fillText(say,X+130,Y+215);
+  let fs=78;x.font='bold '+fs+'px Georgia,serif';while(x.measureText(name).width>W-260&&fs>36){fs-=4;x.font='bold '+fs+'px Georgia,serif'}
+  x.fillText(name,X+130,Y+305);
+  paw(X+W-95,Y+H-110,2.4,fg);
+  x.font='40px serif';x.fillText(LINES[i],X+W-120,Y+110);
+ }
+ x.fillStyle='#aaa';x.font='22px system-ui';x.textAlign='center';x.fillText('gift tags from the dog · imcharliethedog.com/pages/tags',750,1920);
+}
+['n','s','c'].forEach(i=>document.getElementById(i).addEventListener('input',draw));
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='gift-tags-'+(document.getElementById('n').value||'dog').replace(/\W+/g,'-')+'.png';a.href=cv.toDataURL('image/png');a.click()};
+draw();
+</script></body></html>

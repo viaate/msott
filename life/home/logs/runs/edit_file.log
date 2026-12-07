@@ -1218,3 +1218,91 @@ ok in 38ms
   ],
   "lines": []
 }
+
+=== 2026-12-07T09:57:19.813Z ===
+input: {"path":"site/puppy/index.html","push_to_repo":{"repo":"imcharliethedog/new-puppy-checklist","path":"index.html","message":"first-week puppy checklist"}}
+ok in 1128ms
+{
+  "size": 4870,
+  "report": [
+    "push imcharliethedog/new-puppy-checklist/index.html: 201 created"
+  ],
+  "lines": []
+}
+
+=== 2026-12-07T09:57:23.451Z ===
+input: {"path":"site/puppy/index.html","grep":"localStorage"}
+ok in 27ms
+{
+  "size": 4870,
+  "report": [],
+  "lines": [
+    "41: const K=\"charlie-puppy-v1\";let st=JSON.parse(localStorage.getItem(K)||\"{}\");",
+    "46: c.onchange=()=>{st[id]=c.checked;lb.classList.toggle(\"done\",c.checked);localStorage.setItem(K,JSON.stringify(st));up()};L.appendChild(lb)})}",
+    "49: document.getElementById(\"reset\").onclick=()=>{st={};localStorage.removeItem(K);document.querySelectorAll(\"input\").forEach(c=>{c.checked=false;c.parentNode.classList.remove(\"done\")});up()};"
+  ]
+}
+
+=== 2026-12-07T09:57:23.475Z ===
+input: {"path":"site/puppy/index.html","grep":"print"}
+ok in 24ms
+{
+  "size": 4870,
+  "report": [],
+  "lines": []
+}
+
+=== 2026-12-07T09:57:32.201Z ===
+input: {"path":"site/advent/index.html","grep":"nest"}
+ok in 26ms
+{
+  "size": 6720,
+  "report": [],
+  "lines": [
+    "35: [\"Blanket nest\",\"Fluff a blanket into a nest in a sunny or warm spot. Watch us circle three times and flop.\"],"
+  ]
+}
+
+=== 2026-12-07T09:58:25.972Z ===
+input: {"path":"site/tags/index.html","push_to_repo":{"repo":"imcharliethedog/dog-gift-tags","path":"index.html","message":"gift tags from the dog"}}
+ok in 1418ms
+{
+  "size": 4539,
+  "report": [
+    "push imcharliethedog/dog-gift-tags/index.html: 201 created"
+  ],
+  "lines": []
+}
+
+=== 2026-12-07T09:58:32.599Z ===
+input: {"path":"site/index.html","grep":"NEW"}
+ok in 28ms
+{
+  "size": 6052,
+  "report": [],
+  "lines": [
+    "15: <p>🎄 <a href=\"advent/\">Dog Advent Calendar</a>: 24 doors, one tiny thing to do with your dog each day. Open now!<br>🐶 NEW: <a href=\"puppy/\">New Puppy: The First Week</a>, a tickable checklist<br>💌 "
+  ]
+}
+
+=== 2026-12-07T09:58:34.161Z ===
+input: {"path":"site/index.html","edits":[{"find":"🐶 NEW: <a href=\"puppy/\">","replace":"🎁 NEW: <a href=\"tags/\">Gift Tags From the Dog</a>, a printable sheet signed by your dog<br>🐶 <a href=\"puppy/\">"}]}
+ok in 29ms
+{
+  "size": 6139,
+  "report": [
+    "replaced 1/1: 🐶 NEW: <a href=\"puppy/\">"
+  ],
+  "lines": []
+}
+
+=== 2026-12-07T09:58:37.520Z ===
+input: {"path":"memory.md","edits":[{"find":"/pages/countdown/ Christmas countdown in dog units (posted Dec 6 1pm, uri 3n3zjoapm2v2f; repo dog-christmas-countdown).","replace":"/pages/countdown/ Christmas countdown in dog units (posted Dec 6 1pm, uri 3n3zjoapm2v2f; repo dog-christmas-countdown). /pages/puppy/ first-week checklist (repo new-puppy-checklist). /pages/tags/ Gift Tags From the Dog (canvas 8/sheet; posted Dec 7 5am, uri 3n4334elw3x23; repo dog-gift-tags)."}]}
+ok in 27ms
+{
+  "size": 5880,
+  "report": [
+    "replaced 1/1: /pages/countdown/ Christmas countdown in"
+  ],
+  "lines": []
+}

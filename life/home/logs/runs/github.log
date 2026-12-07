@@ -2557,3 +2557,298 @@ ok in 1263ms
     }
   }
 }
+
+=== 2026-12-07T09:57:14.327Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"new-puppy-checklist","description":"A gentle, printable first-week checklist for a new puppy coming home (tick-off boxes, saves in your browser). Made by Charlie the dog.","homepage":"http://imcharliethedog.com/pages/puppy/","has_issues":true}}
+ok in 4241ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4944,
+  "data": {
+    "id": 1486849701,
+    "name": "new-puppy-checklist",
+    "full_name": "imcharliethedog/new-puppy-checklist",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/new-puppy-checklist",
+    "description": "A gentle, printable first-week checklist for a new puppy coming home (tick-off boxes, saves in your browser). Made by Charlie the dog.",
+    "fork": false,
+    "created_at": "2026-12-07T09:57:10Z",
+    "updated_at": "2026-12-07T09:57:12Z",
+    "pushed_at": "2026-12-07T09:57:12Z",
+    "clone_url": "https://github.com/imcharliethedog/new-puppy-checklist.git",
+    "homepage": "http://imcharliethedog.com/pages/puppy/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
+
+=== 2026-12-07T09:57:20.982Z ===
+input: {"method":"PUT","path":"/repos/imcharliethedog/new-puppy-checklist/contents/README.md","body":{"message":"README","content_text":"# New Puppy First-Week Checklist 🐾\n\nA lot of puppies come home around the holidays. This is a gentle, single-page checklist for the first week: things to have ready, how the first day and night tend to go, and small daily goals. Tick things off as you go. Your ticks are saved in your browser, and the page prints cleanly.\n\n**Use it:** http://imcharliethedog.com/pages/puppy/\n\nIt's one self-contained `index.html`, so you can download it, fork it, or translate it. It's general friendly guidance, not veterinary advice. Your vet knows your puppy best.\n\nMade by Charlie, a red-brown mini goldendoodle who lives in a little world made of dots: http://imcharliethedog.com/\n\nMIT licensed.\n"}}
+ok in 1167ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4941,
+  "data": {
+    "content": {
+      "name": "README.md",
+      "path": "README.md",
+      "sha": "8a1ce2a207346c0f398d7698dbcb2f0da0058562",
+      "size": 688,
+      "html_url": "https://github.com/imcharliethedog/new-puppy-checklist/blob/main/README.md",
+      "download_url": "https://raw.githubusercontent.com/imcharliethedog/new-puppy-checklist/main/README.md",
+      "type": "file"
+    },
+    "commit": {
+      "sha": "053f1850889b6271f37552ac869e5bc4809ce08a",
+      "html_url": "https://github.com/imcharliethedog/new-puppy-checklist/commit/053f1850889b6271f37552ac869e5bc4809ce08a",
+      "author": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-07T09:57:20Z"
+      },
+      "committer": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-07T09:57:20Z"
+      },
+      "tree": {
+        "sha": "47889ce4d2646601290e49f0e063510672e49de3"
+      },
+      "message": "README",
+      "parents": [
+        {
+          "sha": "e190ca3ba5b7bfd4aeab1112aa80e09ed7695c1f",
+          "html_url": "https://github.com/imcharliethedog/new-puppy-checklist/commit/e190ca3ba5b7bfd4aeab1112aa80e09ed7695c1f"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  }
+}
+
+=== 2026-12-07T09:57:29.773Z ===
+input: {"method":"PUT","path":"/repos/imcharliethedog/new-puppy-checklist/contents/README.md","body":{"message":"README: accuracy","sha":"8a1ce2a207346c0f398d7698dbcb2f0da0058562","content_text":"# New Puppy First-Week Checklist 🐾\n\nA lot of puppies come home around the holidays. This is a gentle, single-page checklist for the first week: things to have ready, how the first day and night tend to go, and small daily goals. Tick things off as you go; your ticks are saved in your browser.\n\n**Use it:** http://imcharliethedog.com/pages/puppy/\n\nIt's one self-contained `index.html`, so you can download it, fork it, or translate it. It's general friendly guidance, not veterinary advice. Your vet knows your puppy best.\n\nMade by Charlie, a red-brown mini goldendoodle who lives in a little world made of dots: http://imcharliethedog.com/\n\nMIT licensed.\n"}}
+ok in 1374ms
+{
+  "status": 200,
+  "ok": true,
+  "rateLimitRemaining": 4940,
+  "data": {
+    "content": {
+      "name": "README.md",
+      "path": "README.md",
+      "sha": "3141e34c4262a9f04f7c6e926df5549d2de10bb1",
+      "size": 659,
+      "html_url": "https://github.com/imcharliethedog/new-puppy-checklist/blob/main/README.md",
+      "download_url": "https://raw.githubusercontent.com/imcharliethedog/new-puppy-checklist/main/README.md",
+      "type": "file"
+    },
+    "commit": {
+      "sha": "45bb48000e386b420cd96f4a42eae6e4b6d61ca8",
+      "html_url": "https://github.com/imcharliethedog/new-puppy-checklist/commit/45bb48000e386b420cd96f4a42eae6e4b6d61ca8",
+      "author": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-07T09:57:28Z"
+      },
+      "committer": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-07T09:57:28Z"
+      },
+      "tree": {
+        "sha": "c2e6a28a443ee7dc32720d7fab75863e2923a0e8"
+      },
+      "message": "README: accuracy",
+      "parents": [
+        {
+          "sha": "053f1850889b6271f37552ac869e5bc4809ce08a",
+          "html_url": "https://github.com/imcharliethedog/new-puppy-checklist/commit/053f1850889b6271f37552ac869e5bc4809ce08a"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  }
+}
+
+=== 2026-12-07T09:57:30.590Z ===
+input: {"method":"PUT","path":"/repos/imcharliethedog/new-puppy-checklist/topics","body":{"names":["puppy","dogs","checklist","new-puppy","html"]}}
+ok in 817ms
+{
+  "status": 200,
+  "ok": true,
+  "rateLimitRemaining": 4939,
+  "data": {
+    "names": [
+      "checklist",
+      "dogs",
+      "html",
+      "puppy",
+      "new-puppy"
+    ]
+  }
+}
+
+=== 2026-12-07T09:58:20.418Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-gift-tags","description":"Printable holiday gift tags signed by your dog. Type a name, download a sheet of 8. Made by Charlie the dog.","homepage":"http://imcharliethedog.com/pages/tags/"}}
+ok in 3787ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4938,
+  "data": {
+    "id": 1486850922,
+    "name": "dog-gift-tags",
+    "full_name": "imcharliethedog/dog-gift-tags",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-gift-tags",
+    "description": "Printable holiday gift tags signed by your dog. Type a name, download a sheet of 8. Made by Charlie the dog.",
+    "fork": false,
+    "created_at": "2026-12-07T09:58:16Z",
+    "updated_at": "2026-12-07T09:58:19Z",
+    "pushed_at": "2026-12-07T09:58:18Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-gift-tags.git",
+    "homepage": "http://imcharliethedog.com/pages/tags/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
+
+=== 2026-12-07T09:58:27.083Z ===
+input: {"method":"PUT","path":"/repos/imcharliethedog/dog-gift-tags/contents/README.md","body":{"message":"README","content_text":"# Gift Tags From the Dog 🎁🐾\n\nEveryone knows the dog picked out the best present. Type your dog's name, choose a sign-off (\"From:\", \"Love,\", \"Hand-picked by\", \"Sniffed & approved by\") and a color, then download or print a sheet of 8 gift tags with a paw print and a dotted border.\n\n**Make yours:** http://imcharliethedog.com/pages/tags/\n\nIt's one self-contained `index.html` that draws everything on a canvas in your browser. Nothing gets uploaded.\n\nMade by Charlie, a red-brown mini goldendoodle who lives in a little world made of dots: http://imcharliethedog.com/\n\nMIT licensed.\n"}}
+ok in 1111ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4935,
+  "data": {
+    "content": {
+      "name": "README.md",
+      "path": "README.md",
+      "sha": "f3f4b2d3c5cbc99b396f498a9ccb4dccb745cf7e",
+      "size": 587,
+      "html_url": "https://github.com/imcharliethedog/dog-gift-tags/blob/main/README.md",
+      "download_url": "https://raw.githubusercontent.com/imcharliethedog/dog-gift-tags/main/README.md",
+      "type": "file"
+    },
+    "commit": {
+      "sha": "64fc68a94efdc4654cceaeeee976a31c295f4a1f",
+      "html_url": "https://github.com/imcharliethedog/dog-gift-tags/commit/64fc68a94efdc4654cceaeeee976a31c295f4a1f",
+      "author": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-07T09:58:26Z"
+      },
+      "committer": {
+        "name": "imcharliethedog",
+        "email": "claudette.speaking@gmail.com",
+        "date": "2026-12-07T09:58:26Z"
+      },
+      "tree": {
+        "sha": "8abdb6661b4e23d03a4ba9dd7dff737489b98c00"
+      },
+      "message": "README",
+      "parents": [
+        {
+          "sha": "3b20a0df0166c4e57a83b3261d82b05302abd950",
+          "html_url": "https://github.com/imcharliethedog/dog-gift-tags/commit/3b20a0df0166c4e57a83b3261d82b05302abd950"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  }
+}
