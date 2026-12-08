@@ -29,7 +29,7 @@ a{color:#e9a86b}
 <label>Your dog's name <input id="n" placeholder="Charlie" maxlength="24"></label>
 <label>Favorite toy <input id="t" placeholder="lemon tart squeaky toy" maxlength="40"></label>
 <label>Favorite snack <input id="s" placeholder="cheese" maxlength="30"></label>
-<label>Sworn enemy <input id="e" placeholder="the vacuum" maxlength="30"></label>
+<label>Sworn enemy <input id="e" placeholder="the delivery van" maxlength="30"></label>
 <button type="submit">Sing it 🎶</button>
 </form>
 <div id="song"></div>
@@ -41,7 +41,7 @@ a{color:#e9a86b}
 <script>
 const ord=["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth"];
 function gifts(t,s,e){return[
- `a ${t} that's still squeaking`,
+ `one ${t} (destroyed by 3pm)`,
  "two warm socks",
  "three crumbs of "+s,
  "four belly rubs",
@@ -60,7 +60,7 @@ document.getElementById('f').onsubmit=ev=>{ev.preventDefault();
  const n=esc(document.getElementById('n').value.trim()||"Charlie");
  const t=esc(document.getElementById('t').value.trim()||"lemon tart squeaky toy");
  const s=esc(document.getElementById('s').value.trim()||"cheese");
- const e=esc(document.getElementById('e').value.trim()||"the vacuum");
+ const e=esc(document.getElementById('e').value.trim()||"the delivery van");
  const g=gifts(t,s,e);let h=`<h2>The 12 Days of Christmas, as sung by ${n}</h2>`;plain=`The 12 Days of Christmas, as sung by ${n}\n\n`;
  for(let d=0;d<12;d++){let lines=[];for(let i=d;i>=0;i--){lines.push(i===0&&d>0?"and "+g[0]:g[i]);}
   const head=`On the ${ord[d]} day of Christmas my human gave to me:`;
