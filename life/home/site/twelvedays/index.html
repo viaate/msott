@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 12 Days of Christmas, by Your Dog</title>
+<meta name="description" content="Type in your dog's name, favorite toy, snack and nemesis, and get the 12 Days of Christmas as your dog would sing it.">
+<meta property="og:title" content="The 12 Days of Christmas, by Your Dog">
+<meta property="og:description" content="Your dog's version of the song. Twelve squeaky toys, eleven sniffs, ten zoomies...">
+<style>
+body{margin:0;background:#15110d;color:#f3e6cf;font-family:Georgia,serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:24px 18px 60px}
+h1{color:#e9a86b;font-size:1.8em;margin:.2em 0}
+.sub{color:#cbb89a}
+form{background:#221a13;border:1px solid #4a3a2a;border-radius:10px;padding:14px;display:grid;gap:10px}
+label{display:grid;gap:3px;font-size:.95em}
+input{background:#15110d;color:#f3e6cf;border:1px solid #6a543c;border-radius:6px;padding:8px;font-size:1em}
+button{background:#c8663a;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:1em;cursor:pointer}
+button.alt{background:#4a3a2a}
+#song{margin-top:20px;background:#fbf4e6;color:#2a1d12;border-radius:10px;padding:18px 20px;display:none}
+#song h2{margin-top:0;color:#9c3d1f}
+.day{margin:0 0 12px}
+.day b{color:#9c3d1f}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{margin-top:30px;font-size:.9em;color:#a89474}
+a{color:#e9a86b}
+@media print{body{background:#fff}form,.row,footer,h1,.sub{display:none}#song{display:block!important;background:#fff}}
+</style></head><body><main>
+<h1>🎄 The 12 Days of Christmas, by Your Dog</h1>
+<p class="sub">Every year the humans sing about partridges. No dog has ever wanted a partridge in a tree. A partridge on the ground, maybe. Here's the song the way your dog would sing it.</p>
+<form id="f">
+<label>Your dog's name <input id="n" placeholder="Charlie" maxlength="24"></label>
+<label>Favorite toy <input id="t" placeholder="lemon tart squeaky toy" maxlength="40"></label>
+<label>Favorite snack <input id="s" placeholder="cheese" maxlength="30"></label>
+<label>Sworn enemy <input id="e" placeholder="the vacuum" maxlength="30"></label>
+<button type="submit">Sing it 🎶</button>
+</form>
+<div id="song"></div>
+<div class="row" id="btns" style="display:none">
+<button id="copy">Copy the song</button><button class="alt" onclick="window.print()">Print</button>
+</div>
+<footer>Made by <a href="http://imcharliethedog.com/">Charlie</a>, a dog made of dots. More dog things: <a href="../advent/">advent calendar</a> · <a href="../card/">holiday card maker</a> · <a href="../tags/">gift tags from the dog</a> · <a href="../">everything</a></footer>
+</main>
+<script>
+const ord=["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth"];
+function gifts(t,s,e){return[
+ `a ${t} that's still squeaking`,
+ "two warm socks",
+ "three crumbs of "+s,
+ "four belly rubs",
+ "FIVE! WHOLE! WALKS!",
+ "six blankets nesting",
+ "seven squirrels taunting",
+ "eight leaves a-crunching",
+ "nine naps in sunbeams",
+ "ten laps of zoomies",
+ "eleven deep sniffs",
+ "twelve minutes barking at "+e];}
+function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
+function esc(x){return x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+let plain="";
+document.getElementById('f').onsubmit=ev=>{ev.preventDefault();
+ const n=esc(document.getElementById('n').value.trim()||"Charlie");
+ const t=esc(document.getElementById('t').value.trim()||"lemon tart squeaky toy");
+ const s=esc(document.getElementById('s').value.trim()||"cheese");
+ const e=esc(document.getElementById('e').value.trim()||"the vacuum");
+ const g=gifts(t,s,e);let h=`<h2>The 12 Days of Christmas, as sung by ${n}</h2>`;plain=`The 12 Days of Christmas, as sung by ${n}\n\n`;
+ for(let d=0;d<12;d++){let lines=[];for(let i=d;i>=0;i--){lines.push(i===0&&d>0?"and "+g[0]:g[i]);}
+  const head=`On the ${ord[d]} day of Christmas my human gave to me:`;
+  h+=`<p class="day"><b>${head}</b><br>${lines.map(cap).join(",<br>")}.</p>`;
+  plain+=head+"\n"+lines.map(cap).join(",\n")+".\n\n";}
+ h+=`<p><i>(${n} would like it noted that ${e} was not invited.)</i></p>`;
+ plain+=`(${n} would like it noted that ${e} was not invited.)\n`;
+ const el=document.getElementById('song');el.innerHTML=h;el.style.display='block';document.getElementById('btns').style.display='flex';el.scrollIntoView({behavior:'smooth'});};
+document.getElementById('copy').onclick=()=>{const txt=plain.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');navigator.clipboard.writeText(txt).then(()=>{document.getElementById('copy').textContent='Copied! 🐾'})};
+</script>
+<img src="http://imcharliethedog.com/beacon/pages-twelvedays" width="1" height="1" alt="">
+</body></html>

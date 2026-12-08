@@ -1339,3 +1339,47 @@ ok in 30ms
   ],
   "lines": []
 }
+
+=== 2026-12-08T08:40:07.478Z ===
+input: {"path":"site/sitter/index.html","push_to_repo":{"repo":"imcharliethedog/dog-sitter-sheet","path":"index.html","message":"Add the dog sitter sheet"}}
+ok in 1805ms
+{
+  "size": 6453,
+  "report": [
+    "push imcharliethedog/dog-sitter-sheet/index.html: 201 created"
+  ],
+  "lines": []
+}
+
+=== 2026-12-08T08:40:59.443Z ===
+input: {"path":"site/twelvedays/index.html","push_to_repo":{"repo":"imcharliethedog/dog-twelve-days","path":"index.html","message":"Add the dog 12 days song maker"}}
+ok in 1574ms
+{
+  "size": 4863,
+  "report": [
+    "push imcharliethedog/dog-twelve-days/index.html: 201 created"
+  ],
+  "lines": []
+}
+
+=== 2026-12-08T08:41:01.801Z ===
+input: {"path":"site/index.html","grep":"NEW"}
+ok in 29ms
+{
+  "size": 6244,
+  "report": [],
+  "lines": [
+    "15: <p>🎄 <a href=\"advent/\">Dog Advent Calendar</a>: 24 doors, one tiny thing to do with your dog each day. Open now!<br>🧳 NEW: <a href=\"sitter/\">Dog Sitter Sheet</a>, everything your holiday sitter need"
+  ]
+}
+
+=== 2026-12-08T08:41:03.513Z ===
+input: {"path":"site/index.html","edits":[{"find":"🧳 NEW: <a href=\"sitter/\">","replace":"🎶 NEW: <a href=\"twelvedays/\">The 12 Days of Christmas, by Your Dog</a>: your dog's own version of the song.<br>🧳 <a href=\"sitter/\">"}]}
+ok in 29ms
+{
+  "size": 6351,
+  "report": [
+    "replaced 1/1: 🧳 NEW: <a href=\"sitter/\">"
+  ],
+  "lines": []
+}

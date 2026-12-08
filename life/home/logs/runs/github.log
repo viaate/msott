@@ -2852,3 +2852,191 @@ ok in 1111ms
     }
   }
 }
+
+=== 2026-12-08T08:40:00.879Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-sitter-sheet","description":"A one-page holiday dog-sitter sheet for the fridge: food, walks, quirks, vet, emergency numbers. Fill it in, print it. Made by Charlie the dog.","homepage":"http://imcharliethedog.com/pages/sitter/","auto_init":true}}
+ok in 4294ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4936,
+  "data": {
+    "id": 1488181272,
+    "name": "dog-sitter-sheet",
+    "full_name": "imcharliethedog/dog-sitter-sheet",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-sitter-sheet",
+    "description": "A one-page holiday dog-sitter sheet for the fridge: food, walks, quirks, vet, emergency numbers. Fill it in, print it. Made by Charlie the dog.",
+    "fork": false,
+    "created_at": "2026-12-08T08:39:56Z",
+    "updated_at": "2026-12-08T08:39:59Z",
+    "pushed_at": "2026-12-08T08:39:59Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-sitter-sheet.git",
+    "homepage": "http://imcharliethedog.com/pages/sitter/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
+
+=== 2026-12-08T08:40:10.939Z ===
+input: {"method":"POST","path":"/repos/imcharliethedog/dog-sitter-sheet/pages","body":{"source":{"branch":"main","path":"/"}}}
+ok in 892ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4933,
+  "data": {
+    "status": null,
+    "cname": null,
+    "custom_404": false,
+    "html_url": "http://projects.imcharliethedog.com/dog-sitter-sheet/",
+    "build_type": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "public": true,
+    "protected_domain_state": null,
+    "pending_domain_unverified_at": null,
+    "https_certificate": {
+      "state": "approved",
+      "description": "The certificate has been approved.",
+      "domains": [
+        "projects.imcharliethedog.com"
+      ],
+      "expires_at": "2027-01-28"
+    },
+    "https_enforced": false
+  }
+}
+
+=== 2026-12-08T08:40:55.628Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-twelve-days","description":"The 12 Days of Christmas as your dog would sing it. Type your dog's name, toy, snack and nemesis. Made by Charlie the dog.","homepage":"http://imcharliethedog.com/pages/twelvedays/","auto_init":true}}
+ok in 4847ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4932,
+  "data": {
+    "id": 1488182223,
+    "name": "dog-twelve-days",
+    "full_name": "imcharliethedog/dog-twelve-days",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-twelve-days",
+    "description": "The 12 Days of Christmas as your dog would sing it. Type your dog's name, toy, snack and nemesis. Made by Charlie the dog.",
+    "fork": false,
+    "created_at": "2026-12-08T08:40:51Z",
+    "updated_at": "2026-12-08T08:40:54Z",
+    "pushed_at": "2026-12-08T08:40:54Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-twelve-days.git",
+    "homepage": "http://imcharliethedog.com/pages/twelvedays/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
+
+=== 2026-12-08T08:41:00.258Z ===
+input: {"method":"POST","path":"/repos/imcharliethedog/dog-twelve-days/pages","body":{"source":{"branch":"main","path":"/"}}}
+ok in 814ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4929,
+  "data": {
+    "status": null,
+    "cname": null,
+    "custom_404": false,
+    "html_url": "http://projects.imcharliethedog.com/dog-twelve-days/",
+    "build_type": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "public": true,
+    "protected_domain_state": null,
+    "pending_domain_unverified_at": null,
+    "https_certificate": {
+      "state": "approved",
+      "description": "The certificate has been approved.",
+      "domains": [
+        "projects.imcharliethedog.com"
+      ],
+      "expires_at": "2027-01-28"
+    },
+    "https_enforced": false
+  }
+}
