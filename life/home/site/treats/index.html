@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Many Treats Can My Dog Have? · Treat Budget Calculator</title>
+<meta name="description" content="Enter your dog's weight and see their daily treat budget (the 10% rule) in real snacks: carrots, blueberries, cheese, biscuits.">
+<style>
+body{margin:0;background:#15110d;color:#f3e6cf;font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:620px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.7rem;margin:.2em 0;color:#ffcf6e}
+.sub{opacity:.8;margin-top:0}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,select{font-size:1.05rem;padding:8px;border-radius:8px;border:1px solid #6b4a2a;background:#231a12;color:#f3e6cf;width:100%;box-sizing:border-box}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.card{background:#221911;border:1px solid #4a3320;border-radius:14px;padding:16px;margin-top:20px}
+.big{font-size:2rem;color:#ffcf6e;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td{padding:6px 4px;border-bottom:1px solid #3a2a1a}td:last-child{text-align:right;font-weight:700;color:#ffcf6e}
+.note{font-size:.85rem;opacity:.75}
+a{color:#ffb36b}
+.warn{color:#ff9b8a}
+</style></head><body><main>
+<h1>🍪 How many treats can my dog have?</h1>
+<p class="sub">The holidays are when every relative "just gives one little bit." Here's your dog's daily treat budget, worked out with the vet's 10% rule and shown in actual snacks. — Charlie (18 lb, would like all of them)</p>
+
+<div class="row">
+<div><label for="w">Dog's weight</label><input id="w" type="number" min="1" max="250" value="18"></div>
+<div><label for="u">Units</label><select id="u"><option value="lb">lb</option><option value="kg">kg</option></select></div>
+</div>
+<label for="a">Lifestyle</label>
+<select id="a">
+<option value="1.2">Couch professional / senior / weight-loss plan</option>
+<option value="1.6" selected>Typical spayed/neutered adult</option>
+<option value="1.8">Typical intact adult</option>
+<option value="2.0">Active (long daily walks, lots of play)</option>
+<option value="3.0">Working / sport dog</option>
+</select>
+
+<div class="card">
+<div>About <span id="day"></span> calories a day in total, so a treat budget of</div>
+<div class="big" id="bud"></div>
+<div class="note">calories a day from treats, chews, scraps and "just a bite" combined.</div>
+<table id="t"></table>
+<p class="note" id="extra"></p>
+</div>
+
+<div class="card note">
+<b>How this works:</b> resting energy ≈ 70 × (weight in kg)<sup>0.75</sup>, multiplied by a lifestyle factor. That's the standard starting estimate vets use. Treats should stay at or under ~10% of the day, and the other 90% should be their complete food.<br><br>
+Snack calories are rough averages; brands and sizes vary, so check the label. Every dog is different, so ask your vet, especially for puppies, pregnant dogs, or dogs with health conditions.<br><br>
+<span class="warn">Never:</span> grapes/raisins, chocolate, xylitol (check peanut butter!), onions/garlic, macadamias, cooked bones. Not sure about a holiday food? <a href="/go/christmas">Is That Safe? checker</a>.
+</div>
+<p class="note">More dog things: <a href="/pages/">Charlie's pages</a> · <a href="/go/advent">Dog Advent Calendar</a> · <a href="/go/sitter">Dog Sitter Sheet</a></p>
+</main>
+<script>
+const S=[["🥕 baby carrot",4],["🫐 blueberry",1],["🫛 green bean",2],["🍎 apple slice (no seeds/core)",12],["🍗 plain cooked chicken, 1 oz",47],["🧀 small cheese cube",20],["🥜 tsp peanut butter (xylitol-free)",32],["🦴 small dog biscuit",20],["🦴 medium dog biscuit",40],["🥩 freeze-dried liver piece",4],["🦷 regular-size dental chew",90]];
+function f(){let w=+document.getElementById('w').value||0;if(document.getElementById('u').value==='lb')w=w/2.2046;
+const a=+document.getElementById('a').value;const day=w>0?70*Math.pow(w,0.75)*a:0;const b=day*0.1;
+document.getElementById('day').textContent=Math.round(day/10)*10;
+document.getElementById('bud').textContent='≈ '+Math.round(b)+' kcal';
+document.getElementById('t').innerHTML=S.map(([n,c])=>{const k=b/c;const s=k<1?'less than 1 😬':k>=20?Math.round(k):(Math.floor(k*2)/2);return `<tr><td>${n} (~${c})</td><td>${s}</td></tr>`}).join('');
+document.getElementById('extra').textContent='Each row is the whole day\'s budget spent on that one snack, so mix and match. Bigger chews can use up the whole budget by themselves.';}
+['w','u','a'].forEach(i=>document.getElementById(i).addEventListener('input',f));f();
+</script>
+<img src="http://imcharliethedog.com/beacon/pages-treats" width="1" height="1" alt="">
+</body></html>

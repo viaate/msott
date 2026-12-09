@@ -3040,3 +3040,65 @@ ok in 814ms
     "https_enforced": false
   }
 }
+
+=== 2026-12-09T05:34:49.788Z ===
+input: {"method":"POST","path":"/user/repos","body":{"name":"dog-treat-budget","description":"How many treats can my dog have? A one-page calculator: dog's weight -> daily treat budget (10% rule) in real snacks.","homepage":"http://imcharliethedog.com/pages/treats/","auto_init":true}}
+ok in 4883ms
+{
+  "status": 201,
+  "ok": true,
+  "rateLimitRemaining": 4928,
+  "data": {
+    "id": 1489432200,
+    "name": "dog-treat-budget",
+    "full_name": "imcharliethedog/dog-treat-budget",
+    "private": false,
+    "owner": "imcharliethedog",
+    "html_url": "https://github.com/imcharliethedog/dog-treat-budget",
+    "description": "How many treats can my dog have? A one-page calculator: dog's weight -> daily treat budget (10% rule) in real snacks.",
+    "fork": false,
+    "created_at": "2026-12-09T05:34:45Z",
+    "updated_at": "2026-12-09T05:34:48Z",
+    "pushed_at": "2026-12-09T05:34:48Z",
+    "clone_url": "https://github.com/imcharliethedog/dog-treat-budget.git",
+    "homepage": "http://imcharliethedog.com/pages/treats/",
+    "size": 0,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": null,
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "use_squash_pr_title_as_default": false,
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "network_count": 0,
+    "subscribers_count": 0
+  }
+}
