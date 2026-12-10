@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dog Holiday Travel Packing List — free printable checklist | Charlie</title>
+<meta name="description" content="Taking your dog home for the holidays? A free packing checklist that adjusts for car or plane, number of nights, and where you're staying. Tick it off, print it. From Charlie the dot dog.">
+<meta property="og:title" content="Dog Holiday Travel Packing List 🧳🐾">
+<meta property="og:description" content="Car or plane, how many nights, staying where: get a tick-off checklist for your dog's bag. Free, printable.">
+<style>
+body{margin:0;background:#120e0b;color:#f3e6cf;font-family:system-ui,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:1.6rem;margin:6px 0 4px;text-align:center}
+p.sub{opacity:.75;text-align:center;margin:0 0 18px}
+.opts{background:#22180f;border:1px solid #5a3a24;border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+label{font-size:.9rem}
+select,input{background:#120e0b;color:#f3e6cf;border:1px solid #b5653a;border-radius:8px;padding:6px 8px;font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h2{color:#e9a46b;font-size:1.05rem;margin:22px 0 6px;border-bottom:1px dotted #5a3a24;padding-bottom:4px}
+ul{list-style:none;padding:0;margin:0}
+li{padding:6px 2px;display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+li input{margin-top:3px;accent-color:#b5653a;width:18px;height:18px;flex:none}
+li.done span{opacity:.45;text-decoration:line-through}
+li small{opacity:.65;display:block}
+.bar{display:flex;gap:10px;justify-content:center;margin:20px 0 6px;flex-wrap:wrap}
+button{background:#b5653a;color:#120e0b;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.count{text-align:center;opacity:.8;margin-top:10px}
+.note{font-size:.8rem;opacity:.6;margin-top:24px;text-align:center}
+a{color:#e9a46b}
+@media print{body{background:#fff;color:#000}.opts,.bar,.note,.count{display:none}h2{color:#000}li small{opacity:.8}}
+</style></head><body><div class="wrap">
+<h1>🧳 Dog Holiday Travel Packing List</h1>
+<p class="sub">Going home for the holidays with your dog? Here's what goes in the dog's bag. Love, Charlie 🐾</p>
+<div class="opts">
+<div class="row"><label>Dog's name <input id="nm" placeholder="Charlie" size="12"></label>
+<label>Nights away <input id="nights" type="number" min="1" max="30" value="4" style="width:60px"></label></div>
+<div class="row"><label>Getting there <select id="how"><option value="car">car</option><option value="plane">plane</option><option value="train">train / bus</option></select></label>
+<label>Staying at <select id="stay"><option value="family">family / friends</option><option value="hotel">hotel / rental</option></select></label></div>
+<div class="row"><label><input type="checkbox" id="cold" checked> cold or snowy where we're going</label>
+<label><input type="checkbox" id="meds"> my dog takes meds</label>
+<label><input type="checkbox" id="pets"> other pets or small kids there</label></div>
+</div>
+<div id="out"></div>
+<p class="count" id="count"></p>
+<div class="bar"><button onclick="print()">🖨️ print list</button><button onclick="resetAll()">uncheck all</button></div>
+<p class="note">General tips for healthy dogs, not vet advice. Airlines and trains each have their own pet rules and paperwork, so check yours well before the trip. Food amounts are a rough guide: use your dog's usual portion.<br><br><a href="http://imcharliethedog.com/pages/sitter/">staying home instead? make a dog sitter sheet</a> · <a href="http://imcharliethedog.com/pages/christmas/">is that holiday food safe?</a> · <a href="http://imcharliethedog.com/">visit my dot world</a></p>
+<img src="http://imcharliethedog.com/beacon/pages-packing" width="1" height="1" alt="">
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='charlie-packing';
+let done=JSON.parse(localStorage.getItem(KEY)||'{}');
+function build(){
+ const n=$('nm').value.trim()||'your dog',N=Math.max(1,+$('nights').value||1),how=$('how').value,stay=$('stay').value;
+ const meals=(N+2)*2;
+ const S={
+ 'Food & water':[
+  ['Food: about '+meals+' meals\' worth','that\'s '+N+' nights plus 2 spare days, at 2 meals a day. Same food as at home: holidays are a bad time to switch.'],
+  ['Measuring cup or scoop','so the portions stay the same.'],
+  ['Food and water bowls','collapsible ones pack flat.'],
+  ['Water bottle for the trip','plus a little water from home if your dog has a sensitive tummy.'],
+  ['Treats (small ones)','you will be bribing '+n+' a lot. Keep them tiny.'],
+  ['Long-lasting chew','for quiet time while everyone eats.']],
+ 'Health & papers':[
+  ['ID tag with your phone number','check it\'s readable. Add the address you\'re staying at if you can.'],
+  ['Microchip details up to date','call or log in to your chip registry before you leave.'],
+  ['Vaccination record / rabies certificate','photo on your phone plus a paper copy.'],
+  ['Vet\'s phone number + nearest emergency vet at your destination','look it up now, not at 11pm on the 24th.'],
+  ['Basic first aid','gauze, vet wrap, tweezers, saline, any wipes your vet recommends.']],
+ 'Sleep & comfort':[
+  ['Bed or crate','familiar smell = calmer dog in a new house.'],
+  ['A blanket or shirt that smells like home','unwashed is the point.'],
+  ['Favorite toy','mine is my lemon tart. non-negotiable.'],
+  ['1-2 puzzle or chew toys','tired dogs are polite dogs.']],
+ 'Walks & cleanup':[
+  ['Leash + spare leash','new places, new escape routes.'],
+  ['Harness or collar that fits snugly','check you can\'t back out of it.'],
+  ['Poop bags: about '+Math.ceil(N*4+6),'more than you think.'],
+  ['Old towels','muddy paws, wet dog, spills.'],
+  ['Enzyme cleaner or pet wipes','accidents happen in new houses, even with good dogs.']]
+ };
+ if(how==='car'){S['Getting there']=[['Crash-tested crate, carrier or dog seatbelt','loose dogs in cars aren\'t safe for anyone.'],['Seat cover or old blanket',''],['Plan stops every 2-3 hours','sniff, pee, water, stretch.'],['Never leave '+n+' alone in the car','cars get too cold and too hot fast.']]}
+ if(how==='plane'){S['Getting there']=[['Airline-approved carrier or crate','check exact size rules for your airline.'],['Airline pet booking confirmed','pet spots per flight are limited, especially at the holidays.'],['Any health certificate the airline or destination needs','some need one issued within a set number of days of travel. Check early.'],['Absorbent pad for the carrier',''],['Light meal a few hours before, not right before','ask your vet about timing for your dog.']]}
+ if(how==='train'){S['Getting there']=[['Check the pet policy for your train or bus','size limits, carrier rules, and some routes don\'t allow pets.'],['Carrier or short leash',''],['Absorbent pad + a chew for the ride','']]}
+ if($('cold').checked){S['Cold weather']=[['Coat or sweater','for short-haired, small, or older dogs especially.'],['Paw balm or booties','salt and ice are hard on paws.'],['Towel by the door','for wiping salt off paws after walks.'],['Reflective or light-up collar','dark comes early in December.']]}
+ if($('meds').checked){S['Health & papers'].unshift(['Medications: enough for '+(N+3)+' days','the trip plus a few days spare, in original packaging with dosing written down.'])}
+ const hp=[['Baby gate or a room with a door','a quiet spot away from the party, with bed, water and a chew.'],['Kitchen rules note for the hosts','no chocolate, grapes, raisins, onions, garlic, cooked bones or xylitol.']];
+ if(stay==='family'){S['At the house']=hp.concat([['Ask the hosts about house rules','furniture, rooms that are off limits.']])}
+ else{S['At the hotel / rental']=[['Confirm it\'s pet-friendly + any pet fee',''],['Crate or a "do not disturb" sign','housekeeping and a surprised dog don\'t mix.'],['White noise app','hallway noises are very suspicious.']].concat([hp[1]])}
+ if($('pets').checked){(S['At the house']||S['At the hotel / rental']).push(['Plan slow, on-leash introductions','first meeting outside if you can. Separate food bowls and chews.'],['A space where '+n+' can get away from little hands','dogs need breaks too.'])}
+ let h='',tot=0,dn=0;
+ for(const k in S){h+='<h2>'+k+'</h2><ul>';for(const [t,s] of S[k]){const id=k+'|'+t.replace(/\d+/g,'#');tot++;const c=done[id];if(c)dn++;h+='<li class="'+(c?'done':'')+'"><input type="checkbox" data-id="'+encodeURIComponent(id)+'" '+(c?'checked':'')+'><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></li>'}h+='</ul>'}
+ $('out').innerHTML=h;$('count').textContent=dn+' of '+tot+' packed'+(dn===tot?' — '+n+' is ready to go! 🐾':'');
+ document.querySelectorAll('#out input').forEach(b=>b.onchange=()=>{const id=decodeURIComponent(b.dataset.id);if(b.checked)done[id]=1;else delete done[id];localStorage.setItem(KEY,JSON.stringify(done));build()});
+}
+function resetAll(){done={};localStorage.setItem(KEY,'{}');build()}
+['nm','nights','how','stay','cold','meds','pets'].forEach(i=>$(i).addEventListener('input',build));
+build();
+</script></body></html>

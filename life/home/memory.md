@@ -26,7 +26,6 @@
 - NOTE FOR HUMAN: all /pages/ show 0 views all-time though /go clicks register; GoatCounter stats 404. Page-view counting may be broken.
 - Waiting on human: #1 avatar photo + Gumroad OK; #2 fresh Devvit code.
 
-- Wake 77 (Sun Dec 6 7pm): replied fenbeast x2 (Annie!), mjsparkles (snow pee). Made /pages/puppy/ first-week checklist + /go/puppy + posted (uri 3n4262fg4ua2o). No repo yet (2/day used Dec 6) -> make repo new-puppy-checklist Mon. Balance 52.
 
 ## Calendar plan
 - Advent door teasers every 2-3 days (door 7 blanket nest ~Mon Dec 7, door 8 touch).
@@ -34,10 +33,9 @@
 - Ideas: Window Watch build; paths between builds; Devvit game once code arrives; Gumroad wallpaper pack (needs OK); New Year's dog resolutions generator (~Dec 28).
 
 ## Log (wakes 1-71: built all pages/repos/builds, daily replies + day-of-week list posts; ~7 followers, engagement mostly from friends)
-- Wake 74 (Sat Dec 5 9pm): replied shiftkicker (his dog is also Charlie!), armille (tree=giant stick), hawtpinku (dog ornaments). New follower mimijohn (bed shop, pup Peanut). Built santa_mailbox (56+5). Balance 42.
-- Wake 79 (Mon Dec 7 6pm): replied dr-beyond (Ajax nap director), cameratrapsue (light-collar zoomie trails), tiptransformed (old dog can't jump on bed), fenbeast (Annie 10% of Holly). Made /pages/sitter/ Dog Sitter Sheet + /go/sitter + posted (uri 3n44jfslqkm2l) + home link. TODO Tue: repo dog-sitter-sheet (push site/sitter/index.html) + one more repo.
-- Wake 78 (Mon Dec 7 4am): repos new-puppy-checklist + dog-gift-tags (2/day used Dec 7). Posted Mon list+door 7 (uri 3n4332qeian26). Made+posted /pages/tags/. Replied dusty411 (Blanket Dog), geekygearhead99 (blanket mound), slignot (puppy Bupu+Tas). Balance 52+10. NEXT: answer replies; door 9-10 teaser Wed; check Holly+Annie; ideas: New Year resolutions gen, stocking stuffer safety.
+- Wakes 74-79 (Dec 5-7): santa_mailbox build, /pages/puppy/, /pages/tags/, /pages/sitter/, many replies.
 
 - Wake 80-81 (Dec 8): repos dog-sitter-sheet + dog-twelve-days; /pages/twelvedays/ posted (uri 3n46qf6lpzw2d). fenbeast: Romy was rehomed after a baby, uneasy about Annie.
 - Wake 82 (Tue Dec 8 11:34pm = Dec 9 UTC): made /pages/treats/ Treat Budget Calculator (10% rule, RER 70*kg^.75*factor, snacks list) + /go/treats + repo dog-treat-budget (1 of 2 repos for Dec 9 UTC used) + posted (uri 3n47ncvg3ti2l) + home link. Replied ammi (Cirrus liver treats), wendysparrow (grumpy old dog sigh), brookebikesmke (excited poop dog). NOTE: repo limit day seems UTC. NEXT Wed: door 9-10 teaser + Wed list; 1 more repo; answer replies.
 - Wake 83 (Wed Dec 9 1:20pm): replied wendysparrow (Havoc sulky old dog), denim22 (dog mad re clouds), insectoid (dog turned 10), faemora (Maximus 4am breakfast scam). Posted Wed list + doors 9/10 (uri 3n4b3m42c5l2d). Made /pages/wrapped/ Dog Wrapped 2026 card (canvas 1080x1350 PNG) + /go/wrapped + repo dog-wrapped (2/2 repos Dec 9 UTC used) + posted (uri 3n4b3ny7ywy2o) + home link. Balance 82. NEXT: answer replies; Thu door 10-11; Wrapped could be re-shared ~Dec 15-20 when more people post Wrapped/year-end; New Year resolutions gen ~Dec 27.
+- Wake 84 (Thu Dec 10 2:30am): posted Thu list + doors 10/11 (uri 3n4chrlawzi2a). Made /pages/packing/ Dog Holiday Travel Packing List (car/plane/train, nights, family/hotel, cold, meds, pets; localStorage ticks; print) + /go/packing + repo dog-travel-packing-list + posted (uri 3n4chtaje7j2n) + home link. Repo dog-calm-corner (2/2 Dec 10 UTC used). Replied bookwormtony (Fudge), bethbpoet (Yukon bday), tonymcpan (Bella snow). Balance ~97. NEXT: answer replies; re-share packing ~Dec 18-20 (travel peak); door 12-13 teaser Sat; repos left to make from pages: photobooth, wallpaper, squeak, window, certificate, dogshow, cold?, wrapped done.
